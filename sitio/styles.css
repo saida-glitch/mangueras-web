@@ -177,6 +177,8 @@ html:not(.js) .refs__body { grid-template-columns: minmax(0, 1fr); }
 .branches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl); margin: 0; }
 .branch { display: grid; gap: var(--space-xs); align-content: start; font-style: normal; font-size: var(--text-sm); }
 .branch h3 { font-family: var(--font-body); font-weight: 500; font-size: var(--text-md); text-transform: none; letter-spacing: 0; color: var(--color-heading); }
+.branch .branch__tag { display: block; margin-bottom: calc(-1 * var(--space-2xs)); font-family: var(--font-outlier); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-muted); }
+.branch h3 { white-space: nowrap; }
 .branch p, .branch a { display: flex; gap: var(--space-xs); align-items: flex-start; color: var(--color-ink-2); text-decoration: none; overflow-wrap: anywhere; }
 .branch a:hover { color: var(--color-ink); text-decoration: underline; text-underline-offset: 0.2em; }
 .branch svg { flex: 0 0 auto; width: 16px; height: 16px; margin-top: 3px; stroke: var(--cauce-cyan); fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
