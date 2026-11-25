@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 48" width="230" height="48" role="img" aria-label="Cauce">
+  <title>Cauce</title>
+  <circle cx="24" cy="24" r="20" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+  <circle cx="24" cy="24" r="9" fill="none" stroke="#13A8DC" stroke-width="6"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="miter" stroke-linecap="butt">
+    <path d="M90 11H73L67 17V31L73 37H90"/>
+    <path d="M101 40V17L107 11H115L121 17V40M101 26H121"/>
+    <path d="M135 8V31L141 37H149L155 31V8"/>
+    <path d="M192 11H175L169 17V31L175 37H192"/>
+    <path d="M224 11H203V37H224M203 24H219"/>
+  </g>
+</svg>
