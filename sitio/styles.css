@@ -120,6 +120,20 @@ html:not(.js) .refs__body { grid-template-columns: minmax(0, 1fr); }
 .spec ol li::marker { font-family: var(--font-outlier); font-size: var(--text-sm); }
 .panel__text .btn { justify-self: start; }
 
+/* Layer hover: a layer in the drawing and its row in "Construcción" light up together */
+.dw-hit { fill: none; stroke: transparent; pointer-events: stroke; transition: stroke var(--dur-short) var(--ease-out); }
+.layer { transition: opacity var(--dur-short) var(--ease-out); }
+.layer .dw-lead, .layer .dw-dot, .layer .dw-ball circle, .layer .dw-ball text { transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out); }
+[data-layers].has-hot .layer:not(.is-hot) { opacity: 0.35; }
+.layer.is-hot .dw-hit { stroke: rgb(19 168 220 / 0.5); }
+.layer.is-hot .dw-lead { stroke: var(--cauce-cyan); }
+.layer.is-hot .dw-dot { fill: var(--cauce-cyan); }
+.layer.is-hot .dw-ball circle { fill: var(--cauce-cyan); stroke: var(--cauce-cyan); }
+.layer.is-hot .dw-ball text { fill: var(--cauce-navy-2); }
+.layers li { padding: 2px var(--space-xs); margin-left: calc(-1 * var(--space-xs)); cursor: default; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.layers li.is-hot { background: rgb(19 168 220 / 0.22); color: var(--color-ink); }
+.layers li.is-hot::marker { color: var(--cauce-cyan); }
+
 /* ---------- Applications (bento, white) ---------- */
 .apps { padding-block: var(--section-gap); }
 .apps h2 { margin-bottom: var(--space-2xl); }

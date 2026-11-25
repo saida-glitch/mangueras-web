@@ -148,7 +148,7 @@ Símbolo: dos anillos concéntricos, que representan la manguera en corte con su
 Línea celeste sobre el H1 que se dibuja una vez, fundido de las secciones al entrar, header que cambia de color, botón para subir que aparece y desaparece. Hover en 220 ms. Se respeta `prefers-reduced-motion`.
 
 ## 10. Interacciones
-Pestañas (clic y teclado), enlaces de código hacia la ficha, "Pedir esta ficha" hacia el formulario, validación del formulario, enlaces `tel:`, `mailto:` y WhatsApp, y foco visible en todo.
+Pestañas (clic y teclado), hover por capa del corte (la capa del dibujo y su fila en "Construcción" se iluminan juntas en celeste; las demás se atenúan), enlaces de código hacia la ficha, "Pedir esta ficha" hacia el formulario, validación del formulario, enlaces `tel:`, `mailto:` y WhatsApp, y foco visible en todo.
 
 ## 11. Responsive
 En móvil: header con logo y Cotizar, hero apilado, selector en fila desplazable, bento, formulario y sucursales en una columna, y columna flotante convertida en barra inferior con cuatro botones.
