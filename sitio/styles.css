@@ -48,7 +48,8 @@ h1, h2, h3 { color: var(--color-heading); }
 .dw-braidfill { fill: url(#hatch-braid); stroke: var(--color-draw); stroke-width: 1.5; }
 .dw-fabric { fill: none; stroke: url(#hatch-fabric); }
 .dw-wire { fill: none; stroke: var(--color-draw); stroke-linecap: round; }
-.dw-hatch { stroke: var(--color-draw); stroke-width: 1; }
+/* Patterns live outside the bands, so the hatch takes a fixed colour that reads on white and on navy */
+.dw-hatch { stroke: var(--cauce-cyan); stroke-width: 1.25; }
 .dw-cl { fill: none; stroke: var(--color-draw-2); stroke-width: 1; stroke-dasharray: 16 4 2 4; }
 .dw-hid { fill: none; stroke: var(--color-draw-2); stroke-width: 1; stroke-dasharray: 6 4; }
 .dw-lead { fill: none; stroke: var(--color-draw); stroke-width: 1; }

@@ -14,7 +14,7 @@
 | Dominio | manguerasdesilicona.com |
 | Relación con RDV | Marca independiente. RDV aparece solo como respaldo ("Una línea de" + logo RDV en el footer, con enlace a www.rdv.com.co). |
 | Tipo de página | Landing de línea de producto, una sola página con anclas. |
-| Referencias de producto | 8 (SIL-01 a SIL-08) |
+| Referencias de producto | 5 (601, 290, CR, CRA, SNA) |
 | Acción principal | Solicitar cotización |
 | Tecnología | HTML + CSS + JavaScript sin dependencias. Fuentes de Google Fonts. |
 
@@ -25,27 +25,26 @@
 ## 02. Contenido
 
 1. Header fijo: logo Cauce, dos anclas (Referencias, Aplicaciones) y botón "Cotizar".
-2. Hero: antetítulo, título, una frase, dos botones y un plano técnico de SIL-02 con su cajetín.
-3. "Ocho referencias en corte" (banda azul marino): selector de las 8 referencias. Cada una muestra su corte numerado, nombre, uso, construcción y el botón "Pedir esta ficha".
+2. Hero: antetítulo, título, una frase, dos botones y un plano técnico de la 290 con su cajetín.
+3. "Cinco referencias en corte" (banda azul marino): selector de las 5 referencias. Cada una muestra su corte numerado, nombre, uso, construcción y el botón "Pedir esta ficha".
 4. "Dónde trabaja cada referencia": 4 industrias con enlaces a sus referencias.
 5. "Pida su cotización" (banda azul profundo): formulario en forma de cajetín, con teléfono, WhatsApp, correo y horario.
 6. Footer (banda azul marino): logo Cauce, respaldo RDV, sucursales de Bogotá, Cali y Medellín, horario, anclas y créditos.
 7. Columna flotante de contacto (WhatsApp, llamar, correo, cotizar) y botón para volver arriba.
 
-### Las 8 referencias (muestra de estructura)
+### Las 5 referencias (definidas por el usuario el 2026-11-25)
 
-| Código | Nombre | Construcción | Uso principal |
+| Código | Nombre | Construcción (capas del corte) | Uso en la página |
 |---|---|---|---|
-| SIL-01 | Grado alimenticio | Tubo de silicona translúcida, sin refuerzo | Líquidos a baja presión o por gravedad |
-| SIL-02 | Reforzada con malla de poliéster | Cubierta, malla de poliéster, tubo interior | Líquidos con presión de bombeo |
-| SIL-03 | Con espiral de acero inoxidable | Cubierta, espiral embebida, tubo interior | Succión y descarga |
-| SIL-04 | Curada con platino | Tubo de silicona curada con platino | Farmacia, biotecnología, laboratorio |
-| SIL-05 | Para vapor | Cubierta, refuerzo textil en dos capas, tubo interior | Vapor y limpieza en sitio (CIP) |
-| SIL-06 | Peristáltica | Tubo de pared gruesa | Dosificación con bomba peristáltica |
-| SIL-07 | Radiador y turbo | Cubierta, capas de tela de refuerzo, tubo interior | Motores y aire de admisión |
-| SIL-08 | Ducto de aire caliente | Espiral de acero, tela de fibra de vidrio con silicona | Extracción de aire caliente |
+| 601 | Silicona sin refuerzo | 1 tubo de silicona | Baja presión o gravedad |
+| 290 | Silicona con refuerzo en nylon | Cubierta · refuerzo de nylon · tubo interior | Líneas con presión |
+| CR | Silicona con doble refuerzo en nylon | Cubierta · nylon · capa intermedia de silicona · nylon · tubo interior | Mayor presión que la 290 |
+| CRA | Silicona con refuerzo en alambre | Cubierta · alambre en espiral embebido · tubo interior | Succión y descarga |
+| SNA | Silicona con refuerzo en nylon y alambre | Cubierta · nylon · alambre en espiral embebido · tubo interior | Succión y presión |
 
-> Reemplazar por las referencias reales. Diámetros, presiones y longitudes van en la ficha técnica de cada una.
+**Gráficos:** corte transversal con globos numerados, uno por capa. Convenciones: silicona = relleno claro; nylon = tramado cruzado celeste; alambre = puntos sobre línea oculta discontinua (espiral). El hero muestra la 290 en corte y vista lateral.
+
+> **Por confirmar:** el orden de las capas (sobre todo en la SNA: nylon por fuera del alambre), si el alambre es en espiral, y los usos y la asignación por industria de la sección "Dónde trabaja cada referencia". Diámetros, presiones y longitudes van en la ficha técnica.
 
 ### Contacto (el mismo de RDV)
 
@@ -77,8 +76,8 @@ Ingenieros de proceso y de mantenimiento, jefes de planta y compradores industri
 Cauce · Mangueras de silicona
 ├── HEADER fijo: logo · Referencias · Aplicaciones · Cotizar      MSIL-SEC-001
 ├── MAIN
-│   ├── Hero blanco (texto 5 col + plano SIL-02 7 col)            MSIL-SEC-002
-│   ├── Ocho referencias en corte · banda azul marino            MSIL-SEC-003
+│   ├── Hero blanco (texto 5 col + plano 290 7 col)               MSIL-SEC-002
+│   ├── Cinco referencias en corte · banda azul marino            MSIL-SEC-003
 │   ├── Dónde trabaja cada referencia · blanco (bento 7/5 + 5/7)  MSIL-SEC-004
 │   └── Pida su cotización · banda azul profundo                 MSIL-SEC-005
 ├── FOOTER azul marino: marca, respaldo RDV, sucursales          MSIL-SEC-006
@@ -124,7 +123,7 @@ Página blanca con títulos azules en mayúsculas, esquinas rectas y sin sombras
 Dentro de las bandas oscuras (`.band-dark`), el texto y las líneas pasan a blanco y el botón principal se vuelve blanco con texto azul marino.
 
 ### 7.3. Tipografía
-Chakra Petch 600 (títulos; H1 y H2 en mayúsculas) · IBM Plex Sans 400/500 (texto y controles) · IBM Plex Mono 500 (códigos SIL y antetítulos).
+Chakra Petch 600 (títulos; H1 y H2 en mayúsculas) · IBM Plex Sans 400/500 (texto y controles) · IBM Plex Mono 500 (códigos de referencia y antetítulos).
 
 ### 7.4. Layout
 Contenedor de 1440 px, 12 columnas con separación de 32 px y márgenes de 64 px. Entre secciones, de 120 a 144 px. Alternancia blanco / azul marino / blanco / azul profundo / azul marino.
@@ -149,7 +148,7 @@ Símbolo: dos anillos concéntricos, que representan la manguera en corte con su
 Línea celeste sobre el H1 que se dibuja una vez, fundido de las secciones al entrar, header que cambia de color, botón para subir que aparece y desaparece. Hover en 220 ms. Se respeta `prefers-reduced-motion`.
 
 ## 10. Interacciones
-Pestañas (clic y teclado), enlaces SIL-0X hacia la ficha, "Pedir esta ficha" hacia el formulario, validación del formulario, enlaces `tel:`, `mailto:` y WhatsApp, y foco visible en todo.
+Pestañas (clic y teclado), enlaces de código hacia la ficha, "Pedir esta ficha" hacia el formulario, validación del formulario, enlaces `tel:`, `mailto:` y WhatsApp, y foco visible en todo.
 
 ## 11. Responsive
 En móvil: header con logo y Cotizar, hero apilado, selector en fila desplazable, bento, formulario y sucursales en una columna, y columna flotante convertida en barra inferior con cuatro botones.
@@ -162,7 +161,7 @@ Logos Cauce (SVG), logo RDV blanco (respaldo, `img/logo-rdv-blanco.png`), planos
 ## 17. Pendientes para publicar
 
 1. Confirmar "Cauce" en SIPI (SIC), clases 17 y 35, y radicar la solicitud de registro.
-2. Referencias reales (códigos, nombres, usos, capas).
+2. Confirmar capas y usos de las 5 referencias.
 3. Fichas técnicas: diámetros, presión, temperatura y longitudes.
 4. Destino del formulario (`data-endpoint`).
 5. Dos fotos propias para reemplazar las provisionales: `hallmarkSlots({ 'app-alimentos': 'img/alimentos.jpg', 'app-farmacia': 'img/farmacia.jpg' })`.
