@@ -162,7 +162,11 @@ Pestañas (clic y teclado), hover por capa del corte (la capa del dibujo y su fi
 En móvil: header con logo y Cotizar, hero apilado, selector en fila desplazable, bento, formulario y sucursales en una columna, y columna flotante convertida en barra inferior con cuatro botones.
 
 ## 12. Recursos
-Logos Cauce (SVG), logo RDV blanco (respaldo, `img/logo-rdv-blanco.png`), planos SVG y 2 fotos provisionales de Wikimedia Commons (acreditadas en el footer).
+Logos Cauce (SVG), logo RDV blanco (respaldo, `img/logo-rdv-blanco.png`) y planos SVG.
+
+**Fotos de producto (propias de Cauce, carpeta `imagenes/` del proyecto).** Recortadas y convertidas a WebP en dos tamaños:
+- `img/ref/{601,290,sr,sra,sna}-640.webp` y su versión grande: foto "Así se ve" en cada referencia del selector, en 3:2. Fuentes: `601 (2)`, `290 (2)`, `SR (2)`, `SRA (2)`, `SNA 2`.
+- `img/app/alimentos-*.webp` (fuente `290.png`) y `img/app/farmacia-*.webp` (fuente `SNA.png`, con racor 316L): fotos de "Dónde trabaja cada referencia".
 
 ---
 
@@ -172,6 +176,5 @@ Logos Cauce (SVG), logo RDV blanco (respaldo, `img/logo-rdv-blanco.png`), planos
 2. Confirmar capas y usos de las 5 referencias.
 3. Fichas técnicas: diámetros, presión, temperatura y longitudes.
 4. Destino del formulario (`data-endpoint`).
-5. Dos fotos propias para reemplazar las provisionales: `hallmarkSlots({ 'app-alimentos': 'img/alimentos.jpg', 'app-farmacia': 'img/farmacia.jpg' })`.
-6. Publicar en manguerasdesilicona.com.
-7. Revisión jurídica de `privacidad.html` (ya enlaza la política de datos de RDV).
+5. Publicar en manguerasdesilicona.com.
+6. Revisión jurídica de `privacidad.html` (ya enlaza la política de datos de RDV).
