@@ -12,6 +12,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js');</script>
+<script src="cookies.js" defer></script>
+<!-- Analítica y marketing: hoy no hay ninguna. Para agregar Google Analytics 4 sin cargarlo antes del permiso:
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','G-XXXXXXX');</script>
+<script type="text/plain" data-consent="analitica" data-src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX" async></script>
+y añada la cookie (_ga) a la tabla de privacidad.html. -->
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -344,6 +349,10 @@
           <label for="f-msg">Comentarios</label>
           <textarea id="f-msg" name="comentarios" rows="4"></textarea>
         </div>
+        <div class="cell cell--full cell--check">
+          <input id="f-datos" name="autoriza_datos" type="checkbox" value="si" required>
+          <label for="f-datos">Autorizo a Representaciones Industriales R.D.V. Ltda. a tratar mis datos para responder esta solicitud, según la <a href="privacidad.html#datos">política de privacidad</a>.</label>
+        </div>
         <div class="tb__foot">
           <p class="tb__status" id="f-status" aria-live="polite"></p>
           <button class="btn btn--primary" type="submit">Enviar solicitud</button>
@@ -403,6 +412,8 @@
       <li><a href="#aplicaciones">Aplicaciones</a></li>
       <li><a href="#cotizar">Cotizar</a></li>
       <li><a href="https://www.rdv.com.co" rel="noopener">www.rdv.com.co</a></li>
+      <li><a href="privacidad.html">Privacidad y cookies</a></li>
+      <li><a href="privacidad.html#cookies" data-cookie-prefs>Preferencias de cookies</a></li>
     </ul>
     <div class="foot__legal">
       <p>© 2026 Cauce · Representaciones Industriales R.D.V. Ltda.</p>
@@ -505,7 +516,7 @@
       const bad = fields.find((f) => !f.checkValidity());
       if (bad) {
         const label = form.querySelector(`label[for="${bad.id}"]`).textContent;
-        status.textContent = bad.type === 'email' && bad.value ? 'El correo parece incompleto. Escríbalo como nombre@empresa.com.' : `Falta el campo ${label.toLowerCase()}.`;
+        status.textContent = bad.type === 'checkbox' ? 'Para enviar la solicitud, marque la autorización de tratamiento de datos.' : bad.type === 'email' && bad.value ? 'El correo parece incompleto. Escríbalo como nombre@empresa.com.' : `Falta el campo ${label.toLowerCase()}.`;
         bad.setAttribute('aria-describedby', status.id);
         bad.focus();
         return;

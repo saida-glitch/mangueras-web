@@ -259,3 +259,79 @@ html:not(.js) .refs__body { grid-template-columns: minmax(0, 1fr); }
   .tile--type { padding: var(--space-lg); }
   .branches { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
 }
+
+/* ---------- Cookies: aviso, panel de preferencias y botón flotante (cookies.js) ---------- */
+.ck-banner { position: fixed; left: var(--space-md); bottom: var(--space-md); z-index: var(--z-toast); width: min(440px, calc(100vw - 2 * var(--space-md))); box-sizing: border-box; display: grid; gap: var(--space-sm); padding: var(--space-lg); background: #fff; color: var(--color-ink); border-top: 3px solid var(--cauce-blue); box-shadow: 0 12px 40px rgb(10 55 86 / 0.22); font-size: var(--text-sm); }
+.ck-banner[hidden], .ck-fab[hidden] { display: none; }
+.ck-banner__head { display: flex; align-items: center; gap: var(--space-sm); }
+.ck-banner h2, .ck-dlg h2 { margin: 0; font-size: var(--text-lg); line-height: 1.1; color: var(--cauce-blue); }
+.ck-banner p { margin: 0; color: var(--color-ink-2); }
+.ck-banner__head svg, .ck-fab svg { flex: 0 0 auto; width: 28px; height: 28px; fill: none; stroke: var(--cauce-navy); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ck-banner__head svg circle, .ck-fab svg circle { fill: var(--cauce-navy); stroke: none; }
+.ck-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); margin-top: var(--space-2xs); }
+.ck-actions .btn { min-height: 44px; padding: 0 var(--space-md); font-size: var(--text-sm); }
+.ck-textbtn { min-height: 44px; padding: 0 var(--space-xs); border: 0; background: none; color: var(--cauce-blue); font: 500 var(--text-sm)/1 var(--font-body); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.ck-textbtn:hover { text-decoration-color: transparent; }
+.ck-textbtn:focus-visible, .ck-close:focus-visible, .ck-switch:focus-visible, .ck-fab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.ck-dlg { width: min(560px, calc(100vw - 2 * var(--space-md))); max-height: calc(100dvh - 2 * var(--space-md)); padding: 0; border: 0; border-top: 3px solid var(--cauce-blue); background: #fff; color: var(--color-ink); box-shadow: 0 24px 64px rgb(7 42 68 / 0.35); }
+.ck-dlg::backdrop { background: rgb(7 42 68 / 0.55); }
+.ck-dlg__in { display: grid; gap: var(--space-md); padding: var(--space-lg); }
+.ck-dlg__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); }
+.ck-dlg__lead { margin: 0; font-size: var(--text-sm); color: var(--color-ink-2); }
+.ck-close { display: grid; place-items: center; width: 44px; height: 44px; margin: calc(-1 * var(--space-xs)) calc(-1 * var(--space-xs)) 0 0; border: 0; background: none; color: var(--color-ink); cursor: pointer; }
+.ck-close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; }
+.ck-cats { display: grid; margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-rule-2); }
+.ck-cat { display: grid; gap: var(--space-2xs); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.ck-cat__row { display: flex; align-items: center; gap: var(--space-sm); }
+.ck-cat__row label { font-weight: 500; color: var(--cauce-navy); }
+.ck-cat p { margin: 0; font-size: var(--text-sm); color: var(--color-ink-2); max-width: 52ch; }
+.ck-always { margin-left: auto; font: 500 var(--text-xs)/1 var(--font-outlier); letter-spacing: 0.04em; text-transform: uppercase; color: var(--cauce-green-dark); }
+.ck-switch { appearance: none; flex: 0 0 auto; position: relative; width: 44px; height: 24px; margin: 0 0 0 auto; border: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-3); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.ck-always + .ck-switch { margin-left: 0; }
+.ck-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; background: #fff; box-shadow: 0 0 0 1px var(--color-rule); transition: transform var(--dur-short) var(--ease-out); }
+.ck-switch:checked { background: var(--cauce-blue); border-color: var(--cauce-blue); }
+.ck-switch:checked::after { transform: translateX(20px); box-shadow: none; }
+.ck-switch:disabled { opacity: 0.55; cursor: not-allowed; }
+.ck-actions--dlg { justify-content: flex-end; }
+
+.ck-fab { position: fixed; left: var(--space-md); bottom: var(--space-md); z-index: var(--z-sticky); display: flex; align-items: center; gap: 0; height: 52px; padding: 0 12px; border: 0; background: #fff; color: var(--cauce-navy); font: 500 var(--text-sm)/1 var(--font-body); box-shadow: 0 6px 20px rgb(10 55 86 / 0.22); cursor: pointer; }
+.ck-fab span { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width var(--dur-long) var(--ease-out), opacity var(--dur-short) var(--ease-out), margin var(--dur-long) var(--ease-out); }
+.ck-fab:hover span, .ck-fab:focus-visible span { max-width: 14rem; margin-left: var(--space-sm); opacity: 1; }
+.ck-fab:hover { color: var(--cauce-blue); }
+@media (prefers-reduced-motion: reduce) { .ck-fab span, .ck-switch, .ck-switch::after { transition: none; } }
+@media (max-width: 60rem) {
+  .ck-banner { bottom: calc(56px + var(--space-md)); }
+  .ck-fab { bottom: calc(56px + var(--space-md)); height: 48px; padding: 0 10px; }
+}
+@media (max-width: 40rem) {
+  .ck-banner { left: var(--space-xs); width: calc(100vw - 2 * var(--space-xs)); padding: var(--space-md); }
+  .ck-actions .btn { flex: 1 1 auto; }
+  .ck-actions--dlg .btn { flex: 1 1 100%; }
+}
+
+/* Casilla de autorización de datos en el formulario */
+.cell--check { grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--space-sm); }
+.cell--check input { width: 20px; height: 20px; min-height: 0; margin: 2px 0 0; padding: 0; accent-color: var(--cauce-cyan); }
+.cell--check label { font-weight: 400; }
+.cell--check a { color: var(--color-ink); }
+.cell--check input[aria-invalid] { outline: 2px dashed var(--color-ink); outline-offset: 2px; }
+
+/* ---------- Página de privacidad y cookies ---------- */
+.page-legal { padding-top: var(--nav-h); }
+.legal { max-width: 52rem; padding-block: var(--space-2xl) var(--space-3xl); }
+.legal__kicker { font: 500 var(--text-xs)/1 var(--font-outlier); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); }
+.legal h1 { margin: var(--space-sm) 0 var(--space-md); font-size: var(--text-section); }
+.legal h2 { margin: var(--space-2xl) 0 var(--space-sm); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule-2); font-size: var(--text-2xl); scroll-margin-top: calc(var(--nav-h) + var(--space-md)); }
+.legal h3 { margin: var(--space-lg) 0 var(--space-xs); font-family: var(--font-body); font-weight: 500; font-size: var(--text-lg); text-transform: none; }
+.legal p, .legal li { color: var(--color-ink-2); max-width: 68ch; }
+.legal ul { padding-left: 1.25em; }
+.legal li + li { margin-top: var(--space-2xs); }
+.legal a:not(.btn) { color: var(--cauce-blue); text-underline-offset: 0.2em; }
+.legal__meta { margin-bottom: var(--space-md); color: var(--color-muted); font-size: var(--text-sm); }
+.legal__table { width: 100%; margin-top: var(--space-md); border-collapse: collapse; font-size: var(--text-sm); }
+.legal__table th, .legal__table td { padding: var(--space-sm); text-align: left; vertical-align: top; border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.legal__table th { font-weight: 500; color: var(--cauce-navy); background: var(--color-paper-2); }
+.legal__table code { font-family: var(--font-outlier); font-size: 0.95em; color: var(--cauce-navy); }
+.legal__wrap { overflow-x: auto; }
+.legal .btn { margin-top: var(--space-sm); }

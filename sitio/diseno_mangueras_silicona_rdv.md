@@ -31,6 +31,7 @@
 5. "Pida su cotización" (banda azul profundo): formulario en forma de cajetín, con teléfono, WhatsApp, correo y horario.
 6. Footer (banda azul marino): logo Cauce, respaldo RDV, sucursales de Bogotá, Cali y Medellín, horario, anclas y créditos.
 7. Columna flotante de contacto (WhatsApp, llamar, correo, cotizar) y botón para volver arriba.
+8. Cookies: aviso en la primera visita, panel de preferencias y botón flotante de la galleta (abajo a la izquierda). Página aparte [`privacidad.html`](privacidad.html) con la política de cookies y el aviso de privacidad.
 
 ### Las 5 referencias (definidas por el usuario el 2026-11-25)
 
@@ -150,6 +151,13 @@ Línea celeste sobre el H1 que se dibuja una vez, fundido de las secciones al en
 ## 10. Interacciones
 Pestañas (clic y teclado), hover por capa del corte (la capa del dibujo y su fila en "Construcción" se iluminan juntas en celeste; las demás se atenúan), enlaces de código hacia la ficha, "Pedir esta ficha" hacia el formulario, validación del formulario, enlaces `tel:`, `mailto:` y WhatsApp, y foco visible en todo.
 
+### Cookies y datos personales
+- [`cookies.js`](cookies.js): aviso con "Aceptar todas", "Rechazar" y "Configurar"; panel con tres categorías (necesarias, siempre activas; analítica; marketing); botón flotante "Preferencias de cookies". También se abre desde el footer con `[data-cookie-prefs]`.
+- La elección se guarda 180 días en la cookie propia `cauce_consent`. Si cambian las categorías, se sube `VERSION` en `cookies.js` y el aviso vuelve a salir.
+- Los scripts opcionales se declaran como `<script type="text/plain" data-consent="analitica" data-src="...">` y solo se cargan con permiso. Se envía Consent Mode v2 si hay `gtag`. Al retirar el permiso se borran sus cookies (`_ga`, `_fbp`, etc.).
+- Hoy el sitio no usa analítica ni marketing. Al agregar una herramienta, se añade su cookie a la tabla de `privacidad.html`.
+- Formulario: casilla obligatoria de autorización de tratamiento de datos (Ley 1581 de 2012), enlazada a `privacidad.html#datos`.
+
 ## 11. Responsive
 En móvil: header con logo y Cotizar, hero apilado, selector en fila desplazable, bento, formulario y sucursales en una columna, y columna flotante convertida en barra inferior con cuatro botones.
 
@@ -166,3 +174,4 @@ Logos Cauce (SVG), logo RDV blanco (respaldo, `img/logo-rdv-blanco.png`), planos
 4. Destino del formulario (`data-endpoint`).
 5. Dos fotos propias para reemplazar las provisionales: `hallmarkSlots({ 'app-alimentos': 'img/alimentos.jpg', 'app-farmacia': 'img/farmacia.jpg' })`.
 6. Publicar en manguerasdesilicona.com.
+7. Revisión jurídica de `privacidad.html` y, si RDV ya tiene una política de tratamiento de datos publicada, enlazarla.
