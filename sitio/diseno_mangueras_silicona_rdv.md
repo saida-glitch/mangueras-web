@@ -14,7 +14,7 @@
 | Dominio | manguerasdesilicona.com |
 | Relación con RDV | Marca independiente. RDV aparece solo como respaldo ("Una línea de" + logo RDV en el footer, con enlace a www.rdv.com.co). |
 | Tipo de página | Landing de línea de producto, una sola página con anclas. |
-| Referencias de producto | 5 (601, 290, CR, CRA, SNA) |
+| Referencias de producto | 5 (601, 290, SR, SRA, SNA) |
 | Acción principal | Solicitar cotización |
 | Tecnología | HTML + CSS + JavaScript sin dependencias. Fuentes de Google Fonts. |
 
@@ -39,8 +39,8 @@
 |---|---|---|---|
 | 601 | Silicona sin refuerzo | 1 tubo de silicona | Baja presión o gravedad |
 | 290 | Silicona con refuerzo en nylon | Cubierta · refuerzo de nylon · tubo interior | Líneas con presión |
-| CR | Silicona con doble refuerzo en nylon | Cubierta · nylon · capa intermedia de silicona · nylon · tubo interior | Mayor presión que la 290 |
-| CRA | Silicona con refuerzo en alambre | Cubierta · alambre en espiral embebido · tubo interior | Succión y descarga |
+| SR | Silicona con doble refuerzo en nylon | Cubierta · nylon · capa intermedia de silicona · nylon · tubo interior | Mayor presión que la 290 |
+| SRA | Silicona con refuerzo en alambre | Cubierta · alambre en espiral embebido · tubo interior | Succión y descarga |
 | SNA | Silicona con refuerzo en nylon y alambre | Cubierta · nylon · alambre en espiral embebido · tubo interior | Succión y presión |
 
 **Gráficos:** corte transversal con globos numerados, uno por capa. Convenciones: silicona = relleno claro; nylon = tramado cruzado celeste; alambre = puntos sobre línea oculta discontinua (espiral). El hero muestra la 290 en corte y vista lateral.
