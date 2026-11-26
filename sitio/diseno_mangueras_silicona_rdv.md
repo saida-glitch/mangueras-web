@@ -25,7 +25,7 @@
 ## 02. Contenido
 
 1. Header fijo: logo Cauce, dos anclas (Referencias, Aplicaciones) y botón "Cotizar".
-2. Hero: antetítulo, título, una frase, dos botones y un plano técnico de la 290 con su cajetín.
+2. Hero: antetítulo, título, una frase, dos botones y un plano técnico de la 290 con su cajetín, animado "del boceto al producto" (como el hero de Venair).
 3. "Cinco referencias en corte" (banda azul marino): selector de las 5 referencias. Cada una muestra su corte numerado, nombre, uso, construcción y el botón "Pedir esta ficha".
 4. "Dónde trabaja cada referencia": 4 industrias con enlaces a sus referencias.
 5. "Pida su cotización" (banda azul profundo): formulario en forma de cajetín, con teléfono, WhatsApp, correo y horario.
@@ -146,6 +146,13 @@ Logo Cauce (símbolo de manguera en corte + palabra), botón principal (relleno)
 Símbolo: dos anillos concéntricos, que representan la manguera en corte con sus capas. Palabra: CAUCE en trazos rectos con esquinas en chaflán, de la misma familia que Chakra Petch.
 
 ## 09. Animaciones
+**Hero "del boceto al producto"** (inspirado en el video del hero de Venair, VENAIR-ANI-002 y ANI-003), en bucle de unos 11 s mientras el hero está en pantalla:
+1. Boceto (0-2,7 s): líneas de construcción a lápiz (gris, trazo con leve temblor por filtro SVG) se dibujan escalonadas: cuadro y diagonales del corte, circunferencias, guías de la vista lateral.
+2. Entintado (2,7 s): el plano azul (rellenos, tramado de nylon, rótulos) aparece encima y el lápiz queda tenue debajo.
+3. Producto (5,6 s): la foto real de la 290 entra con fundido y un leve zoom; el cajetín pasa de "Corte A-A y vista lateral" a "Producto terminado".
+4. Reinicio (10,6 s): fundido de salida y vuelve a empezar.
+Se pausa fuera de pantalla o con la pestaña oculta. Con movimiento reducido se ve el plano fijo, sin foto. El texto del hero entra con fundido, subida y desenfoque (8 px a 0), escalonado.
+
 Línea celeste sobre el H1 que se dibuja una vez, fundido de las secciones al entrar, header que cambia de color, botón para subir que aparece y desaparece. Hover en 220 ms. Se respeta `prefers-reduced-motion`.
 
 ## 10. Interacciones
