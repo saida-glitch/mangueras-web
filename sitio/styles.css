@@ -251,6 +251,8 @@ html:not(.js) .refs__body { grid-template-columns: minmax(0, 1fr); }
   .float__tip { position: static; transform: none; opacity: 1; background: none; padding: 0; font-size: var(--text-xs); }
   .float a { grid-template-rows: auto auto; gap: 2px; align-content: center; }
   .float a:hover .float__tip, .float a:focus-visible .float__tip { transform: none; }
+  .float__long { display: none; }
+  .float__quote .float__tip { text-transform: capitalize; }
   body { padding-bottom: 56px; }
   .totop { bottom: calc(56px + var(--space-md)); }
 }
@@ -259,6 +261,8 @@ html:not(.js) .refs__body { grid-template-columns: minmax(0, 1fr); }
   .titleblock { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .titleblock > div:last-child { display: none; }
   .nav__links .btn { padding: 0 var(--space-md); }
+  .nav__long { display: none; }
+  .nav__links .btn { text-transform: capitalize; }
   .tile--type { padding: var(--space-lg); }
   .branches { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
 }
@@ -366,3 +370,24 @@ html:not(.js) .refs__body { grid-template-columns: minmax(0, 1fr); }
   .js .plate { animation: hero-in 1.1s var(--ease-out) 0.2s both; }
 }
 @keyframes hero-in { from { opacity: 0; transform: translateY(18px); filter: blur(8px); } }
+
+/* "Así se ve": second photo on hover, focus or tap */
+.panel__photo { cursor: pointer; }
+.panel__photo .panel__alt { position: absolute; inset: 0; z-index: 1; height: 100%; opacity: 0; transition: opacity var(--dur-long) var(--ease-out); }
+.panel__photo.is-alt .panel__alt { opacity: 1; }
+@media (hover: hover) {
+  .panel__photo:hover .panel__alt { opacity: 1; }
+  .panel__photo.is-alt:hover .panel__alt { opacity: 0; }
+}
+.panel__photo:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.panel__dots { display: inline-flex; gap: 4px; margin-left: var(--space-xs); vertical-align: middle; }
+.panel__dots i { width: 6px; height: 6px; border: 1px solid #fff; transition: background-color var(--dur-short) var(--ease-out); }
+.panel__dots i:first-child { background: #fff; }
+.panel__photo.is-alt .panel__dots i:first-child { background: transparent; }
+.panel__photo.is-alt .panel__dots i:last-child { background: #fff; }
+@media (hover: hover) {
+  .panel__photo:hover .panel__dots i:first-child { background: transparent; }
+  .panel__photo:hover .panel__dots i:last-child { background: #fff; }
+  .panel__photo.is-alt:hover .panel__dots i:first-child { background: #fff; }
+  .panel__photo.is-alt:hover .panel__dots i:last-child { background: transparent; }
+}

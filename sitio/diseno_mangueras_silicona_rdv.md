@@ -15,7 +15,7 @@
 | Relación con RDV | Marca independiente. RDV aparece solo como respaldo ("Una línea de" + logo RDV en el footer, con enlace a www.rdv.com.co). |
 | Tipo de página | Landing de línea de producto, una sola página con anclas. |
 | Referencias de producto | 5 (601, 290, SR, SRA, SNA) |
-| Acción principal | Solicitar cotización |
+| Acción principal | Solicitar un presupuesto |
 | Tecnología | HTML + CSS + JavaScript sin dependencias. Fuentes de Google Fonts. |
 
 **Nombre:** se eligió "Cauce" después de una búsqueda web previa: no apareció ninguna marca de mangueras con ese nombre. **Falta confirmarlo en SIPI (SIC), clases 17 y 35**, antes de registrarlo.
@@ -24,13 +24,13 @@
 
 ## 02. Contenido
 
-1. Header fijo: logo Cauce, dos anclas (Referencias, Aplicaciones) y botón "Cotizar".
+1. Header fijo: logo Cauce, dos anclas (Referencias, Aplicaciones) y botón "Solicitar un presupuesto".
 2. Hero: antetítulo, título, una frase, dos botones y un plano técnico de la 290 con su cajetín, animado "del boceto al producto" (como el hero de Venair).
 3. "Cinco referencias en corte" (banda azul marino): selector de las 5 referencias. Cada una muestra su corte numerado, nombre, uso, construcción y el botón "Pedir esta ficha".
 4. "Dónde trabaja cada referencia": 4 industrias con enlaces a sus referencias.
-5. "Pida su cotización" (banda azul profundo): formulario en forma de cajetín, con teléfono, WhatsApp, correo y horario.
+5. "Solicitar un presupuesto" (banda azul profundo): formulario en forma de cajetín, con teléfono, WhatsApp, correo y horario.
 6. Footer (banda azul marino): logo Cauce, respaldo RDV, sucursales de Bogotá, Cali y Medellín, horario, anclas y créditos.
-7. Columna flotante de contacto (WhatsApp, llamar, correo, cotizar) y botón para volver arriba.
+7. Columna flotante de contacto (WhatsApp, llamar, correo, presupuesto) y botón para volver arriba.
 8. Cookies: aviso en la primera visita, panel de preferencias y botón flotante de la galleta (abajo a la izquierda). Página aparte [`privacidad.html`](privacidad.html) con la política de cookies y el aviso de privacidad.
 
 ### Las 5 referencias (definidas por el usuario el 2026-11-25)
@@ -61,7 +61,7 @@ WhatsApp: (+57) 312 378 3525. Horario: lunes a viernes de 8:30 a. m. a 5:30 p. m
 
 ## 03. Enfoque
 
-**Comercial y técnico (catálogo B2B).** Cada referencia se explica por su construcción en corte, no con adjetivos. "Cotizar" aparece en el header, el hero, cada referencia y la columna flotante.
+**Comercial y técnico (catálogo B2B).** Cada referencia se explica por su construcción en corte, no con adjetivos. "Solicitar un presupuesto" aparece en el header, el hero, cada referencia y la columna flotante.
 
 ---
 
@@ -75,12 +75,12 @@ Ingenieros de proceso y de mantenimiento, jefes de planta y compradores industri
 
 ```
 Cauce · Mangueras de silicona
-├── HEADER fijo: logo · Referencias · Aplicaciones · Cotizar      MSIL-SEC-001
+├── HEADER fijo: logo · Referencias · Aplicaciones · Solicitar un presupuesto      MSIL-SEC-001
 ├── MAIN
 │   ├── Hero blanco (texto 5 col + plano 290 7 col)               MSIL-SEC-002
 │   ├── Cinco referencias en corte · banda azul marino            MSIL-SEC-003
 │   ├── Dónde trabaja cada referencia · blanco (bento 7/5 + 5/7)  MSIL-SEC-004
-│   └── Pida su cotización · banda azul profundo                 MSIL-SEC-005
+│   └── Solicitar un presupuesto · banda azul profundo                 MSIL-SEC-005
 ├── FOOTER azul marino: marca, respaldo RDV, sucursales          MSIL-SEC-006
 └── Columna flotante de contacto + botón para subir               MSIL-SEC-007
 ```
@@ -93,7 +93,7 @@ Cauce · Mangueras de silicona
 - Las secciones aparecen con un fundido hacia arriba (0,8 s) al entrar en pantalla, una sola vez. Sin JavaScript o con movimiento reducido, se ven de inmediato.
 - Contacto en tres niveles: columna flotante (borde derecho en escritorio, barra inferior en móvil), bloque de contacto junto al formulario y sucursales en el footer.
 - Botón para subir (celeste), visible después de bajar una pantalla.
-- Cuatro caminos a la cotización: header, hero, "Pedir esta ficha" (preselecciona la referencia) y columna flotante.
+- Cuatro caminos al presupuesto: header, hero, "Pedir esta ficha" (preselecciona la referencia) y columna flotante.
 - Selector con teclado (flechas, Inicio, Fin). En móvil es una fila horizontal desplazable.
 - El formulario valida los campos obligatorios y, mientras no tenga destino, avisa que no se envió nada.
 - No se usan carruseles. Los dos módulos que el usuario pidió conservar (referencias y formulario) siguen iguales.
@@ -112,7 +112,7 @@ Página blanca con títulos azules en mayúsculas, esquinas rectas y sin sombras
 | Azul Cauce | `#0B5CAD` | Títulos, enlaces, botón principal, pestaña activa en fondo claro, planos |
 | Azul Cauce oscuro | `#084A8C` | Hover del azul |
 | Azul marino | `#0A3756` | Logotipo, banda de referencias, footer |
-| Azul profundo | `#072A44` | Banda de cotización |
+| Azul profundo | `#072A44` | Banda de presupuesto |
 | Celeste | `#13A8DC` | Anillo interior del logo, línea del hero, iconos del footer, botón para subir |
 | Verde | `#3E9E45` | Botón de WhatsApp en la columna flotante |
 | Blanco | `#FFFFFF` | Fondo general |
@@ -156,7 +156,7 @@ Se pausa fuera de pantalla o con la pestaña oculta. Con movimiento reducido se 
 Línea celeste sobre el H1 que se dibuja una vez, fundido de las secciones al entrar, header que cambia de color, botón para subir que aparece y desaparece. Hover en 220 ms. Se respeta `prefers-reduced-motion`.
 
 ## 10. Interacciones
-Pestañas (clic y teclado), hover por capa del corte (la capa del dibujo y su fila en "Construcción" se iluminan juntas en celeste; las demás se atenúan), enlaces de código hacia la ficha, "Pedir esta ficha" hacia el formulario, validación del formulario, enlaces `tel:`, `mailto:` y WhatsApp, y foco visible en todo.
+Pestañas (clic y teclado), "Así se ve" alterna las dos fotos de la referencia (hover, clic, toque o Enter), hover por capa del corte (la capa del dibujo y su fila en "Construcción" se iluminan juntas en celeste; las demás se atenúan), enlaces de código hacia la ficha, "Pedir esta ficha" hacia el formulario, validación del formulario, enlaces `tel:`, `mailto:` y WhatsApp, y foco visible en todo.
 
 ### Cookies y datos personales
 - [`cookies.js`](cookies.js): aviso con "Aceptar todas", "Rechazar" y "Configurar"; panel con tres categorías (necesarias, siempre activas; analítica; marketing); botón flotante "Preferencias de cookies". También se abre desde el footer con `[data-cookie-prefs]`.
@@ -166,13 +166,14 @@ Pestañas (clic y teclado), hover por capa del corte (la capa del dibujo y su fi
 - Formulario: casilla obligatoria de autorización de tratamiento de datos (Ley 1581 de 2012), enlazada a la política de RDV: https://rdv.com.co/politica-manejo-datos-personales/. La misma política se enlaza en `privacidad.html` y en el footer ("Protección de datos").
 
 ## 11. Responsive
-En móvil: header con logo y Cotizar, hero apilado, selector en fila desplazable, bento, formulario y sucursales en una columna, y columna flotante convertida en barra inferior con cuatro botones.
+En móvil: header con logo y "Solicitar un presupuesto", hero apilado, selector en fila desplazable, bento, formulario y sucursales en una columna, y columna flotante convertida en barra inferior con cuatro botones.
 
 ## 12. Recursos
 Logos Cauce (SVG), logo RDV blanco (respaldo, `img/logo-rdv-blanco.png`) y planos SVG.
 
 **Fotos de producto (propias de Cauce, carpeta `imagenes/` del proyecto).** Recortadas y convertidas a WebP en dos tamaños:
 - `img/ref/{601,290,sr,sra,sna}-640.webp` y su versión grande: foto "Así se ve" en cada referencia del selector, en 3:2. Fuentes: `601 (2)`, `290 (2)`, `SR (2)`, `SRA (2)`, `SNA 2`.
+- `img/ref/{601,290,sr,sra,sna}-b-640.webp` y su versión grande: segunda foto de cada referencia, que aparece al pasar el cursor (o al tocar en móvil) sobre "Así se ve". Fuentes: `601`, `290.png`, `SR.png`, `SRA.png`, `SNA.png`. Dos cuadritos en el rótulo indican cuál de las dos fotos se ve.
 - `img/app/alimentos-*.webp` (fuente `290.png`) y `img/app/farmacia-*.webp` (fuente `SNA.png`, con racor 316L): fotos de "Dónde trabaja cada referencia".
 
 ---
