@@ -563,9 +563,13 @@ y añada la cookie (_ga) a la tabla de privacidad.html. -->
     reveal.forEach((el) => el.classList.add('is-in'));
   }
 
-  // "Así se ve": hover (or tap) swaps to the second photo of the reference
+  // "Así se ve": mouse over cross-fades to the second photo; touch toggles it with a tap
   document.querySelectorAll('.panel__photo').forEach((fig) => {
-    fig.addEventListener('click', () => fig.classList.toggle('is-alt'));
+    let pointer = 'mouse';
+    fig.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') fig.classList.add('is-alt'); });
+    fig.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') fig.classList.remove('is-alt'); });
+    fig.addEventListener('pointerdown', (e) => { pointer = e.pointerType; });
+    fig.addEventListener('click', () => { if (pointer !== 'mouse') fig.classList.toggle('is-alt'); });
     fig.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fig.classList.toggle('is-alt'); } });
   });
 
