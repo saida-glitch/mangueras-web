@@ -156,7 +156,7 @@ Pestañas (clic y teclado), hover por capa del corte (la capa del dibujo y su fi
 - La elección se guarda 180 días en la cookie propia `cauce_consent`. Si cambian las categorías, se sube `VERSION` en `cookies.js` y el aviso vuelve a salir.
 - Los scripts opcionales se declaran como `<script type="text/plain" data-consent="analitica" data-src="...">` y solo se cargan con permiso. Se envía Consent Mode v2 si hay `gtag`. Al retirar el permiso se borran sus cookies (`_ga`, `_fbp`, etc.).
 - Hoy el sitio no usa analítica ni marketing. Al agregar una herramienta, se añade su cookie a la tabla de `privacidad.html`.
-- Formulario: casilla obligatoria de autorización de tratamiento de datos (Ley 1581 de 2012), enlazada a `privacidad.html#datos`.
+- Formulario: casilla obligatoria de autorización de tratamiento de datos (Ley 1581 de 2012), enlazada a la política de RDV: https://rdv.com.co/politica-manejo-datos-personales/. La misma política se enlaza en `privacidad.html` y en el footer ("Protección de datos").
 
 ## 11. Responsive
 En móvil: header con logo y Cotizar, hero apilado, selector en fila desplazable, bento, formulario y sucursales en una columna, y columna flotante convertida en barra inferior con cuatro botones.
@@ -174,4 +174,4 @@ Logos Cauce (SVG), logo RDV blanco (respaldo, `img/logo-rdv-blanco.png`), planos
 4. Destino del formulario (`data-endpoint`).
 5. Dos fotos propias para reemplazar las provisionales: `hallmarkSlots({ 'app-alimentos': 'img/alimentos.jpg', 'app-farmacia': 'img/farmacia.jpg' })`.
 6. Publicar en manguerasdesilicona.com.
-7. Revisión jurídica de `privacidad.html` y, si RDV ya tiene una política de tratamiento de datos publicada, enlazarla.
+7. Revisión jurídica de `privacidad.html` (ya enlaza la política de datos de RDV).
