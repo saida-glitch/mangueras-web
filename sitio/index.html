@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js');</script>
 <script src="cookies.js" defer></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+<script type="module" src="hero3d.js"></script>
 <!-- Analítica y marketing: hoy no hay ninguna. Para agregar Google Analytics 4 sin cargarlo antes del permiso:
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','G-XXXXXXX');</script>
 <script type="text/plain" data-consent="analitica" data-src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX" async></script>
@@ -594,7 +596,10 @@ y añada la cookie (_ga) a la tabla de privacidad.html. -->
         at(10600, run);
       });
     };
-    const sync = () => { if (seen && !document.hidden) { if (!timers.length) run(); } else stop(); };
+    let off = false;
+    const sync = () => { if (!off && seen && !document.hidden) { if (!timers.length) run(); } else stop(); };
+    // hero3d.js takes over once the 3D model is ready
+    plate.addEventListener('hero3d:ready', () => { off = true; stop(); plate.classList.remove('is-out', 'is-sketch', 'is-ink', 'is-render'); });
     plate.classList.add('is-anim');
     const photo = plate.querySelector('.plate__photo');
     if (photo.decode) photo.decode().catch(() => {});

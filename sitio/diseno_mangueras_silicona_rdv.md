@@ -146,7 +146,14 @@ Logo Cauce (símbolo de manguera en corte + palabra), botón principal (relleno)
 Símbolo: dos anillos concéntricos, que representan la manguera en corte con sus capas. Palabra: CAUCE en trazos rectos con esquinas en chaflán, de la misma familia que Chakra Petch.
 
 ## 09. Animaciones
-**Hero "del boceto al producto"** (inspirado en el video del hero de Venair, VENAIR-ANI-002 y ANI-003), en bucle de unos 11 s mientras el hero está en pantalla:
+**Hero 3D (desde el 27-11-2026).** Con el modelo 3D de la 290 hecho por el usuario (`modelado 3d.fbx`, convertido y reducido a `img/3d/manguera-290.glb`, 1,8 MB: 100 mil triángulos, texturas WebP de 2048 px), `hero3d.js` dibuja la escena en vivo con three.js 0.170, alojado en `vendor/three` (sin CDN, para no sumar terceros a la política de cookies). Bucle de 11 s, con la manguera girando despacio:
+1. Boceto a lápiz (0,2-3 s): contornos grafito que se dibujan de izquierda a derecha y luego un sombreado a rayas.
+2. Plano (3-4,6 s): las líneas pasan a azul Cauce; el cajetín dice "Plano · vista 3D".
+3. Producto (4,6-6,9 s): una línea celeste barre el modelo y deja detrás la manguera con su material real y sombra; el cajetín pasa a "Producto terminado".
+4. Reinicio (10,3-11 s): fundido de salida.
+Solo carga si no hay movimiento reducido, hay WebGL2, el visitante no pidió ahorro de datos y el equipo tiene 4 GB de memoria o más. Mientras carga, o si no puede correr, queda la secuencia SVG que sigue.
+
+**Secuencia SVG de respaldo "del boceto al producto"** (inspirada en el video del hero de Venair, VENAIR-ANI-002 y ANI-003), en bucle de unos 11 s mientras el hero está en pantalla:
 1. Boceto (0-2,7 s): líneas de construcción a lápiz (gris, trazo con leve temblor por filtro SVG) se dibujan escalonadas: cuadro y diagonales del corte, circunferencias, guías de la vista lateral.
 2. Entintado (2,7 s): el plano azul (rellenos, tramado de nylon, rótulos) aparece encima y el lápiz queda tenue debajo.
 3. Producto (5,6 s): la foto real de la 290 entra con fundido y un leve zoom; el cajetín pasa de "Corte A-A y vista lateral" a "Producto terminado".

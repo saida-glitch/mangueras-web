@@ -361,6 +361,13 @@ html:not(.js) .refs__body { grid-template-columns: minmax(0, 1fr); }
 .plate.is-anim.is-ink .plate__sketch { opacity: 0.4; transition: opacity 1s var(--ease-out); }
 .plate.is-anim.is-render .plate__photo { opacity: 1; transform: none; }
 .plate.is-anim.is-out .plate__art > * { opacity: 0; transition: opacity 0.45s var(--ease-out); }
+/* Hero 3D (hero3d.js): the canvas covers the sheet; the SVG stays in flow to keep the size */
+.plate__3d { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; opacity: 0; }
+.plate__lbl-3d { display: none; }
+.plate.is-3d .drawing, .plate.is-3d .plate__photo { visibility: hidden; }
+.plate.is-3d .plate__lbl-plan { display: none; }
+.plate.is-3d .plate__lbl-3d { display: inline; }
+.plate.is-3d.is-render .plate__lbl-3d { display: none; }
 
 /* Hero text enters with fade, rise and blur (Venair ANI-003) */
 @media (prefers-reduced-motion: no-preference) {
