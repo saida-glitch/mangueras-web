@@ -172,7 +172,7 @@ En móvil: header con logo y "Solicitar un presupuesto", hero apilado, selector 
 Logos Cauce (SVG), logo RDV blanco (respaldo, `img/logo-rdv-blanco.png`) y planos SVG.
 
 **Fotos de producto (propias de Cauce, carpeta `imagenes/` del proyecto).** Recortadas y convertidas a WebP en dos tamaños:
-- `img/ref/{601,290,sr,sra,sna}-640.webp` y su versión grande: foto "Así se ve" en cada referencia del selector, en 3:2. Fuentes: `601 (2)`, `290 (3)`, `SR (2)`, `SRA (2)`, `SNA 2`.
+- `img/ref/{601,290,sr,sra,sna}-640.webp` y su versión grande: foto "Así se ve" en cada referencia del selector, en 3:2. Fuentes: `601 (2)`, `290 (2)`, `SR (2)`, `290 (3)` (foto nueva de la SRA), `SNA 2`.
 - `img/ref/{601,290,sr,sra,sna}-b-640.webp` y su versión grande: segunda foto de cada referencia, que aparece al pasar el cursor (o al tocar en móvil) sobre "Así se ve". Fuentes: `601`, `290.png`, `SR.png`, `SRA.png`, `SNA.png`. Dos cuadritos en el rótulo indican cuál de las dos fotos se ve.
 - `img/app/alimentos-*.webp` y `img/app/farmacia-*.webp`: fotos de "Dónde trabaja cada referencia". Por decisión del usuario (27-11-2026) son las fotos anteriores de Wikimedia Commons (tanques de una cervecería, de Czeva, y tubos de ensayo, de J.N. Eskra, ambas CC BY-SA 4.0), guardadas en el sitio y en duotono azul. Los créditos están en el footer.
 
