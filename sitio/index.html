@@ -13,8 +13,6 @@
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js');</script>
 <script src="cookies.js" defer></script>
-<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
-<script type="module" src="hero3d.js"></script>
 <!-- Analítica y marketing: hoy no hay ninguna. Para agregar Google Analytics 4 sin cargarlo antes del permiso:
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','G-XXXXXXX');</script>
 <script type="text/plain" data-consent="analitica" data-src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX" async></script>
@@ -134,10 +132,9 @@ y añada la cookie (_ga) a la tabla de privacidad.html. -->
           <text class="dw-label" x="578" y="474">Refuerzo de nylon</text>
             </g>
           </svg>
-          <img class="plate__photo" src="img/hero/290-760.webp" srcset="img/hero/290-760.webp 760w, img/hero/290-1063.webp 1063w" sizes="(min-width: 60rem) 52vw, 100vw" width="1063" height="727" alt="" aria-hidden="true">
         </div>
         <dl class="titleblock">
-          <div><dt>Dibujo</dt><dd><span class="plate__lbl-plan">Corte A-A y vista lateral</span><span class="plate__lbl-photo" aria-hidden="true">Producto terminado</span></dd></div>
+          <div><dt>Dibujo</dt><dd>Corte A-A y vista lateral</dd></div>
           <div><dt>Referencia</dt><dd class="mono">290</dd></div>
           <div><dt>Escala</dt><dd>Sin escala</dd></div>
         </dl>
@@ -576,7 +573,7 @@ y añada la cookie (_ga) a la tabla de privacidad.html. -->
     fig.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fig.classList.toggle('is-alt'); } });
   });
 
-  // Hero: sketch -> ink -> product photo, looping while the hero is on screen
+  // Hero: pencil sketch -> blue drawing, looping while the hero is on screen
   const plate = document.querySelector('[data-hero-anim]');
   if (plate && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
     let timers = [];
@@ -587,22 +584,16 @@ y añada la cookie (_ga) a la tabla de privacidad.html. -->
       stop();
       plate.classList.add('is-out');
       at(500, () => {
-        plate.classList.remove('is-sketch', 'is-ink', 'is-render');
+        plate.classList.remove('is-sketch', 'is-ink');
         void plate.offsetWidth;
         plate.classList.remove('is-out');
         at(60, () => plate.classList.add('is-sketch'));
         at(2700, () => plate.classList.add('is-ink'));
-        at(5600, () => plate.classList.add('is-render'));
-        at(10600, run);
+        at(9000, run);
       });
     };
-    let off = false;
-    const sync = () => { if (!off && seen && !document.hidden) { if (!timers.length) run(); } else stop(); };
-    // hero3d.js takes over once the 3D model is ready
-    plate.addEventListener('hero3d:ready', () => { off = true; stop(); plate.classList.remove('is-out', 'is-sketch', 'is-ink', 'is-render'); });
+    const sync = () => { if (seen && !document.hidden) { if (!timers.length) run(); } else stop(); };
     plate.classList.add('is-anim');
-    const photo = plate.querySelector('.plate__photo');
-    if (photo.decode) photo.decode().catch(() => {});
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }, { threshold: 0.25 }).observe(plate);
     document.addEventListener('visibilitychange', sync);
   }
