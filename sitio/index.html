@@ -376,28 +376,28 @@ y añada la cookie (_ga) a la tabla de privacidad.html. -->
 
       <form class="tb" data-endpoint="" novalidate aria-label="Contacte a un experto">
         <div class="cell">
-          <label for="f-empresa">Empresa</label>
-          <input id="f-empresa" name="empresa" type="text" autocomplete="organization" required>
+          <label for="f-empresa">Empresa <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-empresa" name="empresa" type="text" autocomplete="organization" required minlength="2" maxlength="100" data-rule="empresa">
         </div>
         <div class="cell">
-          <label for="f-nombre">Nombre</label>
-          <input id="f-nombre" name="nombre" type="text" autocomplete="name" required>
+          <label for="f-nombre">Nombre <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="80" data-rule="nombre">
         </div>
         <div class="cell">
-          <label for="f-correo">Correo</label>
-          <input id="f-correo" name="correo" type="email" autocomplete="email" inputmode="email" required>
+          <label for="f-correo">Correo <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-correo" name="correo" type="email" autocomplete="email" inputmode="email" required maxlength="254" spellcheck="false" data-rule="correo">
         </div>
         <div class="cell">
-          <label for="f-telefono">Teléfono</label>
-          <input id="f-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel">
+          <label for="f-telefono">Teléfono <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" data-rule="telefono">
         </div>
         <div class="cell">
           <label for="f-ciudad">Ciudad</label>
-          <input id="f-ciudad" name="ciudad" type="text" autocomplete="address-level2">
+          <input id="f-ciudad" name="ciudad" type="text" autocomplete="address-level2" maxlength="60" data-rule="ciudad">
         </div>
         <div class="cell">
           <label for="f-necesita">¿Qué necesita?</label>
-          <select id="f-necesita" name="necesita">
+          <select id="f-necesita" name="necesita" required>
             <option value="Recomendación técnica">Recomendación técnica</option>
             <option value="Presupuesto">Presupuesto</option>
             <option value="Muestra o visita">Muestra o visita</option>
@@ -416,30 +416,33 @@ y añada la cookie (_ga) a la tabla de privacidad.html. -->
         </div>
         <div class="cell">
           <label for="f-medidas">Diámetro interior y longitud</label>
-          <input id="f-medidas" name="medidas" type="text" autocomplete="off">
+          <input id="f-medidas" name="medidas" type="text" autocomplete="off" placeholder="Ej.: 1/2&quot; × 20 m" maxlength="100" data-rule="libre">
         </div>
         <div class="cell">
           <label for="f-fluido">Fluido</label>
-          <input id="f-fluido" name="fluido" type="text" autocomplete="off">
+          <input id="f-fluido" name="fluido" type="text" autocomplete="off" placeholder="Ej.: leche, jarabe, agua caliente" maxlength="100" data-rule="libre">
         </div>
         <div class="cell">
           <label for="f-temperatura">Temperatura de trabajo</label>
-          <input id="f-temperatura" name="temperatura" type="text" autocomplete="off">
+          <input id="f-temperatura" name="temperatura" type="text" autocomplete="off" placeholder="Ej.: 85 °C" maxlength="40" data-rule="libre">
         </div>
         <div class="cell cell--full">
           <label for="f-presion">Presión de trabajo o vacío</label>
-          <input id="f-presion" name="presion" type="text" autocomplete="off">
+          <input id="f-presion" name="presion" type="text" autocomplete="off" placeholder="Ej.: 4 bar, o succión con vacío" maxlength="40" data-rule="libre">
         </div>
         <div class="cell cell--full">
           <label for="f-msg">Comentarios</label>
-          <textarea id="f-msg" name="comentarios" rows="4"></textarea>
+          <textarea id="f-msg" name="comentarios" rows="4" maxlength="1000" data-rule="libre"></textarea>
         </div>
         <div class="cell cell--full cell--check">
           <input id="f-datos" name="autoriza_datos" type="checkbox" value="si" required>
           <label for="f-datos">Autorizo a Representaciones Industriales R.D.V. Ltda. a tratar mis datos para responder esta solicitud, según su <a href="https://rdv.com.co/politica-manejo-datos-personales/" target="_blank" rel="noopener">Política de tratamiento y protección de datos personales</a>.</label>
         </div>
         <div class="tb__foot">
-          <p class="tb__status" id="f-status" aria-live="polite"></p>
+          <div class="tb__msgs">
+            <p class="tb__req"><span aria-hidden="true">*</span> Campos obligatorios.</p>
+            <p class="tb__status" id="f-status" aria-live="polite"></p>
+          </div>
           <button class="btn btn--primary" type="submit">Enviar solicitud</button>
         </div>
       </form>
@@ -631,14 +634,40 @@ y añada la cookie (_ga) a la tabla de privacidad.html. -->
   document.querySelectorAll('form[data-endpoint]').forEach((form) => {
     const status = form.querySelector('[aria-live]');
     const btn = form.querySelector('[type="submit"]');
+    // Allowed characters per field (data-rule); the server must repeat these checks.
+    const RULES = {
+      empresa: { re: /^[\p{L}\p{N} .,&'()\/-]+$/u, msg: 'La empresa solo puede tener letras, números, espacios y . , & \' ( ) / -' },
+      nombre: { re: /^[\p{L} .'-]+$/u, msg: 'El nombre solo puede tener letras, espacios, punto, apóstrofo y guion.' },
+      correo: { re: /^[^\s@<>]+@[^\s@<>.]+(\.[^\s@<>.]+)*\.[A-Za-z]{2,}$/, msg: 'El correo parece incompleto. Escríbalo como nombre@empresa.com.' },
+      telefono: { re: /^\+?[\d ()-]+$/, digits: [7, 15], msg: 'Escriba el teléfono con 7 a 15 dígitos. Puede usar +, espacios, paréntesis y guion.' },
+      ciudad: { re: /^[\p{L} .'-]+$/u, msg: 'La ciudad solo puede tener letras, espacios, punto, apóstrofo y guion.' },
+      libre: { re: /^[^<>{}\\]*$/, msg: 'No use los signos < > { } ni \\.' },
+    };
+    const labelOf = (f) => form.querySelector(`label[for="${f.id}"]`).textContent.replace('*', '').trim().toLowerCase();
+    const problem = (f) => {
+      if (f.type === 'checkbox') return f.required && !f.checked ? 'Para enviar la solicitud, marque la autorización de tratamiento de datos.' : '';
+      const v = f.value.trim();
+      if (!v) return f.required ? `Falta el campo ${labelOf(f)}.` : '';
+      const min = Number(f.getAttribute('minlength')) || 0;
+      if (v.length < min) return `El campo ${labelOf(f)} debe tener al menos ${min} caracteres.`;
+      const rule = RULES[f.dataset.rule];
+      if (!rule) return '';
+      if (!rule.re.test(v)) return rule.msg;
+      if (rule.digits) { const d = v.replace(/\D/g, '').length; if (d < rule.digits[0] || d > rule.digits[1]) return rule.msg; }
+      return '';
+    };
+    const fields = [...form.querySelectorAll('input, select, textarea')];
+    fields.forEach((f) => f.addEventListener(f.type === 'checkbox' ? 'change' : 'input', () => {
+      if (f.hasAttribute('aria-invalid') && !problem(f)) { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); }
+    }));
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const fields = [...form.querySelectorAll('[required]')];
-      fields.forEach((f) => f.toggleAttribute('aria-invalid', !f.checkValidity()));
-      const bad = fields.find((f) => !f.checkValidity());
-      if (bad) {
-        const label = form.querySelector(`label[for="${bad.id}"]`).textContent;
-        status.textContent = bad.type === 'checkbox' ? 'Para enviar la solicitud, marque la autorización de tratamiento de datos.' : bad.type === 'email' && bad.value ? 'El correo parece incompleto. Escríbalo como nombre@empresa.com.' : `Falta el campo ${label.toLowerCase()}.`;
+      fields.forEach((f) => { if (f.tagName === 'INPUT' && f.type !== 'checkbox') f.value = f.value.trim().replace(/\s+/g, ' '); else if (f.tagName === 'TEXTAREA') f.value = f.value.trim(); });
+      let first = null;
+      fields.forEach((f) => { const p = problem(f); f.toggleAttribute('aria-invalid', !!p); if (p && !first) first = [f, p]; });
+      if (first) {
+        const [bad, msg] = first;
+        status.textContent = msg;
         bad.setAttribute('aria-describedby', status.id);
         bad.focus();
         return;

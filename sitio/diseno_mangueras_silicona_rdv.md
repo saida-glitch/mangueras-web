@@ -96,6 +96,23 @@ Cauce · Mangueras de silicona
 - Caminos al presupuesto: header, hero, columna flotante y "Contacte a un experto" en la página de cada referencia (llega a `index.html?ref=290#cotizar` y preselecciona la referencia).
 - Selector con teclado (flechas, Inicio, Fin). En móvil es una fila horizontal desplazable.
 - Formulario "Contacte a un experto": empresa, nombre, correo, teléfono, ciudad, ¿Qué necesita? (recomendación técnica, presupuesto, muestra o visita), referencia, diámetro y longitud, fluido, temperatura, presión o vacío, comentarios y autorización de datos. El trato al cliente es de usted.
+- Reglas de cada campo (marcados con * los obligatorios; los espacios de más se quitan al enviar):
+
+  | Campo | Obligatorio | Largo | Caracteres permitidos |
+  |---|---|---|---|
+  | Empresa | Sí | 2 a 100 | Letras (con tildes y ñ), números, espacios y . , & ' ( ) / - |
+  | Nombre | Sí | 2 a 80 | Letras, espacios, punto, apóstrofo y guion |
+  | Correo | Sí | hasta 254 | nombre@dominio.ext, sin espacios |
+  | Teléfono | Sí | hasta 20 | Números, +, espacios, ( ) y guion; 7 a 15 dígitos |
+  | Ciudad | No | hasta 60 | Letras, espacios, punto, apóstrofo y guion |
+  | ¿Qué necesita? | Sí (viene marcado) | lista | Recomendación técnica, Presupuesto, Muestra o visita |
+  | Referencia | No | lista | Aún no lo sé, 601, 290, SR, SRA, SNA |
+  | Diámetro y longitud, Fluido | No | hasta 100 | Texto libre sin < > { } \ |
+  | Temperatura, Presión o vacío | No | hasta 40 | Texto libre sin < > { } \ |
+  | Comentarios | No | hasta 1000 | Texto libre sin < > { } \ |
+  | Autorización de datos | Sí | casilla | — |
+
+  El servidor que reciba el formulario debe repetir estas mismas validaciones.
 - El formulario valida los campos obligatorios y, mientras no tenga destino, avisa que no se envió nada.
 - No se usan carruseles. Los dos módulos que el usuario pidió conservar (referencias y formulario) siguen iguales.
 
