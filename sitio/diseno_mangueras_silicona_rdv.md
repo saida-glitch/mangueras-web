@@ -153,8 +153,6 @@ Símbolo: dos anillos concéntricos, que representan la manguera en corte con su
 El cajetín dice siempre "Corte A-A y vista lateral".
 Se pausa fuera de pantalla o con la pestaña oculta. Con movimiento reducido se ve el plano fijo, sin foto. El texto del hero entra con fundido, subida y desenfoque (8 px a 0), escalonado.
 
-Versión 3D en reserva: `hero3d.js`, `img/3d/manguera-290.glb` y `vendor/three` siguen en el sitio, pero la página ya no los carga (se quitaron el importmap y el script del `<head>`).
-
 Línea celeste sobre el H1 que se dibuja una vez, fundido de las secciones al entrar, header que cambia de color, botón para subir que aparece y desaparece. Hover en 220 ms. Se respeta `prefers-reduced-motion`.
 
 ## 10. Interacciones
