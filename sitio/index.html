@@ -49,7 +49,7 @@ y añada la cookie (_ga) a la tabla de privacidad.html. -->
     <nav class="nav__links" aria-label="Principal">
       <a href="#referencias">Referencias</a>
       <a href="#aplicaciones">Aplicaciones</a>
-      <a class="btn" href="#cotizar"><span>Contacta<span class="nav__long"> a un experto</span></span></a>
+      <a class="btn" href="#cotizar"><span>Contacte<span class="nav__long"> a un experto</span></span></a>
     </nav>
   </div>
 </header>
@@ -65,7 +65,7 @@ y añada la cookie (_ga) a la tabla de privacidad.html. -->
         <h1>Mangueras de silicona para la industria</h1>
         <p class="lead">Cinco referencias: sin refuerzo, con nylon, con alambre o con los dos.</p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="#cotizar">Contacta a un experto</a>
+          <a class="btn btn--primary" href="#cotizar">Contacte a un experto</a>
           <a class="btn" href="#referencias">Ver las referencias</a>
         </div>
       </div>
@@ -364,8 +364,8 @@ y añada la cookie (_ga) a la tabla de privacidad.html. -->
   <section class="quote band-dark band-dark--deep" id="cotizar" aria-labelledby="quote-h">
     <div class="container quote__in" data-reveal>
       <div class="quote__head">
-        <h2 id="quote-h">Solicitar un presupuesto</h2>
-        <p class="lead">Indique la referencia y las condiciones de servicio. Con eso preparamos su presupuesto.</p>
+        <h2 id="quote-h">Contacte a un experto</h2>
+        <p class="lead">Cuéntenos qué fluido conduce, a qué temperatura y presión, y un asesor le recomienda la referencia y la medida.</p>
         <dl class="contact">
           <div><dt>Teléfono</dt><dd><a href="tel:+576013607188">(+57) 601 360 7188</a></dd></div>
           <div><dt>WhatsApp</dt><dd><a href="https://wa.me/573123783525" rel="noopener">(+57) 312 378 3525</a></dd></div>
@@ -374,7 +374,7 @@ y añada la cookie (_ga) a la tabla de privacidad.html. -->
         </dl>
       </div>
 
-      <form class="tb" data-endpoint="" novalidate aria-label="Solicitud de presupuesto">
+      <form class="tb" data-endpoint="" novalidate aria-label="Contacte a un experto">
         <div class="cell">
           <label for="f-empresa">Empresa</label>
           <input id="f-empresa" name="empresa" type="text" autocomplete="organization" required>
@@ -392,6 +392,18 @@ y añada la cookie (_ga) a la tabla de privacidad.html. -->
           <input id="f-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel">
         </div>
         <div class="cell">
+          <label for="f-ciudad">Ciudad</label>
+          <input id="f-ciudad" name="ciudad" type="text" autocomplete="address-level2">
+        </div>
+        <div class="cell">
+          <label for="f-necesita">¿Qué necesita?</label>
+          <select id="f-necesita" name="necesita">
+            <option value="Recomendación técnica">Recomendación técnica</option>
+            <option value="Presupuesto">Presupuesto</option>
+            <option value="Muestra o visita">Muestra o visita</option>
+          </select>
+        </div>
+        <div class="cell">
           <label for="f-ref">Referencia</label>
           <select id="f-ref" name="referencia">
             <option value="">Aún no lo sé</option>
@@ -406,9 +418,17 @@ y añada la cookie (_ga) a la tabla de privacidad.html. -->
           <label for="f-medidas">Diámetro interior y longitud</label>
           <input id="f-medidas" name="medidas" type="text" autocomplete="off">
         </div>
-        <div class="cell cell--full">
-          <label for="f-fluido">Fluido y temperatura de trabajo</label>
+        <div class="cell">
+          <label for="f-fluido">Fluido</label>
           <input id="f-fluido" name="fluido" type="text" autocomplete="off">
+        </div>
+        <div class="cell">
+          <label for="f-temperatura">Temperatura de trabajo</label>
+          <input id="f-temperatura" name="temperatura" type="text" autocomplete="off">
+        </div>
+        <div class="cell cell--full">
+          <label for="f-presion">Presión de trabajo o vacío</label>
+          <input id="f-presion" name="presion" type="text" autocomplete="off">
         </div>
         <div class="cell cell--full">
           <label for="f-msg">Comentarios</label>
@@ -475,7 +495,7 @@ y añada la cookie (_ga) a la tabla de privacidad.html. -->
     <ul class="foot__links">
       <li><a href="#referencias">Referencias</a></li>
       <li><a href="#aplicaciones">Aplicaciones</a></li>
-      <li><a href="#cotizar">Contacta a un experto</a></li>
+      <li><a href="#cotizar">Contacte a un experto</a></li>
       <li><a href="https://www.rdv.com.co" rel="noopener">www.rdv.com.co</a></li>
       <li><a href="privacidad.html">Privacidad y cookies</a></li>
       <li><a href="https://rdv.com.co/politica-manejo-datos-personales/" rel="noopener">Protección de datos</a></li>
@@ -493,7 +513,7 @@ y añada la cookie (_ga) a la tabla de privacidad.html. -->
   <a class="float__wa" href="https://wa.me/573123783525" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg><span class="float__tip">WhatsApp</span></a>
   <a class="float__tel" href="tel:+576013607188"><svg aria-hidden="true"><use href="#i-phone"/></svg><span class="float__tip">Llamar</span></a>
   <a class="float__mail" href="mailto:ventas@rdv.com.co"><svg aria-hidden="true"><use href="#i-mail"/></svg><span class="float__tip">Correo</span></a>
-  <a class="float__quote" href="#cotizar"><svg aria-hidden="true"><use href="#i-doc"/></svg><span class="float__tip">Contacta<span class="float__long"> a un experto</span></span></a>
+  <a class="float__quote" href="#cotizar"><svg aria-hidden="true"><use href="#i-doc"/></svg><span class="float__tip">Contacte<span class="float__long"> a un experto</span></span></a>
 </nav>
 <button class="totop" type="button" aria-label="Volver arriba"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
 
@@ -542,7 +562,7 @@ y añada la cookie (_ga) a la tabla de privacidad.html. -->
     panel.addEventListener('pointerleave', () => set(null));
   });
 
-  // "Contacta a un experto" from a reference page (index.html?ref=290#cotizar) preselects the reference.
+  // "Contacte a un experto" from a reference page (index.html?ref=290#cotizar) preselects the reference.
   const refSelect = document.getElementById('f-ref');
   const refParam = new URLSearchParams(location.search).get('ref');
   if (refParam && [...refSelect.options].some((o) => o.value === refParam)) refSelect.value = refParam;

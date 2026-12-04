@@ -15,7 +15,7 @@
 | Relación con RDV | Marca independiente. RDV aparece solo como respaldo ("Una línea de" + logo RDV en el footer, con enlace a www.rdv.com.co). |
 | Tipo de página | Landing de línea de producto, una sola página con anclas. |
 | Referencias de producto | 5 (601, 290, SR, SRA, SNA) |
-| Acción principal | Contacta a un experto (lleva al formulario de presupuesto) |
+| Acción principal | Contacte a un experto (lleva al formulario de presupuesto) |
 | Tecnología | HTML + CSS + JavaScript sin dependencias. Fuentes de Google Fonts. |
 
 **Nombre:** se eligió "Cauce" después de una búsqueda web previa: no apareció ninguna marca de mangueras con ese nombre. **Falta confirmarlo en SIPI (SIC), clases 17 y 35**, antes de registrarlo.
@@ -24,7 +24,7 @@
 
 ## 02. Contenido
 
-1. Header fijo: logo Cauce, dos anclas (Referencias, Aplicaciones) y botón "Contacta a un experto".
+1. Header fijo: logo Cauce, dos anclas (Referencias, Aplicaciones) y botón "Contacte a un experto".
 2. Hero: antetítulo, título, una frase, dos botones y un plano técnico de la 290 con su cajetín, animado "del boceto al plano" (como el hero de Venair).
 3. "Cinco referencias en corte" (banda azul marino): selector de las 5 referencias. Cada una muestra su corte numerado, nombre, uso, construcción, medidas y el botón "Ver más", que lleva a la página de la referencia.
 4. "Dónde trabaja cada referencia": 4 industrias con enlaces a sus referencias.
@@ -61,7 +61,7 @@ WhatsApp: (+57) 312 378 3525. Horario: lunes a viernes de 8:30 a. m. a 5:30 p. m
 
 ## 03. Enfoque
 
-**Comercial y técnico (catálogo B2B).** Cada referencia se explica por su construcción en corte, no con adjetivos. "Contacta a un experto" aparece en el header, el hero, cada referencia y la columna flotante.
+**Comercial y técnico (catálogo B2B).** Cada referencia se explica por su construcción en corte, no con adjetivos. "Contacte a un experto" aparece en el header, el hero, cada referencia y la columna flotante.
 
 ---
 
@@ -75,7 +75,7 @@ Ingenieros de proceso y de mantenimiento, jefes de planta y compradores industri
 
 ```
 Cauce · Mangueras de silicona
-├── HEADER fijo: logo · Referencias · Aplicaciones · Contacta a un experto          MSIL-SEC-001
+├── HEADER fijo: logo · Referencias · Aplicaciones · Contacte a un experto          MSIL-SEC-001
 ├── MAIN
 │   ├── Hero blanco (texto 5 col + plano 290 7 col)               MSIL-SEC-002
 │   ├── Cinco referencias en corte · banda azul marino            MSIL-SEC-003
@@ -93,8 +93,9 @@ Cauce · Mangueras de silicona
 - Las secciones aparecen con un fundido hacia arriba (0,8 s) al entrar en pantalla, una sola vez. Sin JavaScript o con movimiento reducido, se ven de inmediato.
 - Contacto en tres niveles: columna flotante (borde derecho en escritorio, barra inferior en móvil), bloque de contacto junto al formulario y sucursales en el footer.
 - Botón para subir (celeste), visible después de bajar una pantalla.
-- Caminos al presupuesto: header, hero, columna flotante y "Contacta a un experto" en la página de cada referencia (llega a `index.html?ref=290#cotizar` y preselecciona la referencia).
+- Caminos al presupuesto: header, hero, columna flotante y "Contacte a un experto" en la página de cada referencia (llega a `index.html?ref=290#cotizar` y preselecciona la referencia).
 - Selector con teclado (flechas, Inicio, Fin). En móvil es una fila horizontal desplazable.
+- Formulario "Contacte a un experto": empresa, nombre, correo, teléfono, ciudad, ¿Qué necesita? (recomendación técnica, presupuesto, muestra o visita), referencia, diámetro y longitud, fluido, temperatura, presión o vacío, comentarios y autorización de datos. El trato al cliente es de usted.
 - El formulario valida los campos obligatorios y, mientras no tenga destino, avisa que no se envió nada.
 - No se usan carruseles. Los dos módulos que el usuario pidió conservar (referencias y formulario) siguen iguales.
 
@@ -166,7 +167,7 @@ Pestañas (clic y teclado), "Así se ve" alterna las dos fotos de la referencia 
 - Formulario: casilla obligatoria de autorización de tratamiento de datos (Ley 1581 de 2012), enlazada a la política de RDV: https://rdv.com.co/politica-manejo-datos-personales/. La misma política se enlaza en `privacidad.html` y en el footer ("Protección de datos").
 
 ## 11. Responsive
-En móvil: header con logo y "Contacta a un experto", hero apilado, selector en fila desplazable, bento, formulario y sucursales en una columna, y columna flotante convertida en barra inferior con cuatro botones.
+En móvil: header con logo y "Contacte a un experto", hero apilado, selector en fila desplazable, bento, formulario y sucursales en una columna, y columna flotante convertida en barra inferior con cuatro botones.
 
 ## 12. Recursos
 Logos Cauce (SVG), logo RDV blanco (respaldo, `img/logo-rdv-blanco.png`) y planos SVG.
