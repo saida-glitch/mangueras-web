@@ -1,3 +1,7 @@
+<!DOCTYPE html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fichas técnicas Cauce</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -80,6 +84,7 @@ th:first-child, td:first-child { text-align: left; }
 th small { display: block; font-weight: 500; letter-spacing: 0; text-transform: none; opacity: .85; }
 td { padding: 5px 8px; text-align: center; border-top: 1px solid var(--line); }
 tbody tr:nth-child(even) td { background: var(--mist); }
+tbody td:first-child { white-space: nowrap; }
 td.n { font-family: var(--f-mono); color: var(--blue); width: 2.5em; text-align: center; }
 td.l { text-align: left; }
 .p { color: var(--pending); font-family: var(--f-mono); }
@@ -87,11 +92,11 @@ td.l { text-align: left; }
 .legend { font-size: 11.5px; color: var(--label); margin: 6px 0 0; }
 .legend .p { font-style: normal; }
 
-.contact { margin-top: auto; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px 24px; align-items: start; border-top: 2px solid var(--blue); padding-top: 14px; font-size: 11.5px; color: var(--ink-2); }
+.contact { margin-top: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 24px; align-items: start; border-top: 2px solid var(--blue); padding-top: 14px; font-size: 11.5px; color: var(--ink-2); }
 .contact__brand img { width: 140px; height: auto; display: block; }
 .contact__brand p { margin: 6px 0 0; font-size: 11px; color: var(--label); }
 .offices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.offices p { margin: 0; }
+.offices p { margin: 0; overflow-wrap: anywhere; }
 .offices b { display: block; color: var(--ink); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
 .contact__extra { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 20px; }
 .legal { font-size: 10.5px; color: var(--label); }
