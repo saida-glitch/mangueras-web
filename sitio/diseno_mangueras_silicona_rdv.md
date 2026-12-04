@@ -26,7 +26,7 @@
 
 1. Header fijo: logo Cauce, dos anclas (Referencias, Aplicaciones) y botón "Solicitar un presupuesto".
 2. Hero: antetítulo, título, una frase, dos botones y un plano técnico de la 290 con su cajetín, animado "del boceto al plano" (como el hero de Venair).
-3. "Cinco referencias en corte" (banda azul marino): selector de las 5 referencias. Cada una muestra su corte numerado, nombre, uso, construcción y el botón "Pedir esta ficha".
+3. "Cinco referencias en corte" (banda azul marino): selector de las 5 referencias. Cada una muestra su corte numerado, nombre, uso, construcción, medidas y el botón "Ver más", que lleva a la página de la referencia.
 4. "Dónde trabaja cada referencia": 4 industrias con enlaces a sus referencias.
 5. "Solicitar un presupuesto" (banda azul profundo): formulario en forma de cajetín, con teléfono, WhatsApp, correo y horario.
 6. Footer (banda azul marino): logo Cauce, respaldo RDV, sucursales de Bogotá, Cali y Medellín, horario, anclas y créditos.
@@ -93,7 +93,7 @@ Cauce · Mangueras de silicona
 - Las secciones aparecen con un fundido hacia arriba (0,8 s) al entrar en pantalla, una sola vez. Sin JavaScript o con movimiento reducido, se ven de inmediato.
 - Contacto en tres niveles: columna flotante (borde derecho en escritorio, barra inferior en móvil), bloque de contacto junto al formulario y sucursales en el footer.
 - Botón para subir (celeste), visible después de bajar una pantalla.
-- Cuatro caminos al presupuesto: header, hero, "Pedir esta ficha" (preselecciona la referencia) y columna flotante.
+- Caminos al presupuesto: header, hero, columna flotante y "Solicitar un presupuesto" en la página de cada referencia (llega a `index.html?ref=290#cotizar` y preselecciona la referencia).
 - Selector con teclado (flechas, Inicio, Fin). En móvil es una fila horizontal desplazable.
 - El formulario valida los campos obligatorios y, mientras no tenga destino, avisa que no se envió nada.
 - No se usan carruseles. Los dos módulos que el usuario pidió conservar (referencias y formulario) siguen iguales.
@@ -158,7 +158,7 @@ Versión 3D en reserva: `hero3d.js`, `img/3d/manguera-290.glb` y `vendor/three` 
 Línea celeste sobre el H1 que se dibuja una vez, fundido de las secciones al entrar, header que cambia de color, botón para subir que aparece y desaparece. Hover en 220 ms. Se respeta `prefers-reduced-motion`.
 
 ## 10. Interacciones
-Pestañas (clic y teclado), "Así se ve" alterna las dos fotos de la referencia (hover, clic, toque o Enter), hover por capa del corte (la capa del dibujo y su fila en "Construcción" se iluminan juntas en celeste; las demás se atenúan), enlaces de código hacia la ficha, "Pedir esta ficha" hacia el formulario, validación del formulario, enlaces `tel:`, `mailto:` y WhatsApp, y foco visible en todo.
+Pestañas (clic y teclado), "Así se ve" alterna las dos fotos de la referencia (hover, clic, toque o Enter), hover por capa del corte (la capa del dibujo y su fila en "Construcción" se iluminan juntas en celeste; las demás se atenúan), enlaces de código hacia la ficha, "Ver más" hacia la página de la referencia, validación del formulario, enlaces `tel:`, `mailto:` y WhatsApp, y foco visible en todo.
 
 ### Cookies y datos personales
 - [`cookies.js`](cookies.js): aviso con "Aceptar todas", "Rechazar" y "Configurar"; panel con tres categorías (necesarias, siempre activas; analítica; marketing); botón flotante "Preferencias de cookies". También se abre desde el footer con `[data-cookie-prefs]`.
@@ -180,11 +180,18 @@ Logos Cauce (SVG), logo RDV blanco (respaldo, `img/logo-rdv-blanco.png`) y plano
 
 ---
 
+### 12.1. Páginas de referencia y fichas (04-12-2026)
+- [`referencias.js`](referencias.js): datos de las 5 referencias, tomados de las fichas en PDF de la carpeta `FT/` (no se publican; son de RDV). Lo usan las dos páginas de abajo.
+- [`referencia.html`](referencia.html)`?ref=601|290|sr|sra|sna`: página de cada referencia, al estilo de la página de producto de referencia (AdvantaPure): datos clave, Aplicaciones y Características en dos columnas, descripción, construcción en corte, condiciones de servicio, certificaciones, tabla de medidas, presentación, advertencias y otras referencias. Botones "Folleto de este producto" y "Solicitar un presupuesto".
+- [`fichas.html`](fichas.html)`?ref=…`: folleto imprimible en hojas carta (2 por referencia; 3 en la 601 por su tabla de 35 medidas), con botón "Imprimir o guardar PDF".
+- Capas según los PDF: la SR pasa a 3 capas (cubierta blanca, doble trenzado, tubo interior) y en la SNA el alambre va por fuera de la malla de nylon. El selector de `index.html` se ajustó igual.
+- Por confirmar: la ficha de la 601 usa códigos "SSR-…" (serie SSR); la de la 290 dice "hasta 200 psi" pero su tabla llega a 175 psi; la de la SNA dice "hasta 380 psi" en exterior liso pero su tabla llega a 315 psi (en la página se usaron los valores de las tablas); los certificados de la SRA están marcados por confirmar por lote, como dice su PDF.
+
 ## 17. Pendientes para publicar
 
 1. Confirmar "Cauce" en SIPI (SIC), clases 17 y 35, y radicar la solicitud de registro.
 2. Confirmar capas y usos de las 5 referencias.
-3. Fichas técnicas: diámetros, presión, temperatura y longitudes.
+3. Fichas técnicas: cargadas desde los PDF de `FT/` (04-12-2026). Falta confirmar los puntos de la sección 12.1.
 4. Destino del formulario (`data-endpoint`).
 5. Publicar en manguerasdesilicona.com.
 6. Revisión jurídica de `privacidad.html` (ya enlaza la política de datos de RDV).

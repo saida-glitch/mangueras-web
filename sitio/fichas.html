@@ -84,7 +84,7 @@ th:first-child, td:first-child { text-align: left; }
 th small { display: block; font-weight: 500; letter-spacing: 0; text-transform: none; opacity: .85; }
 td { padding: 5px 8px; text-align: center; border-top: 1px solid var(--line); }
 tbody tr:nth-child(even) td { background: var(--mist); }
-tbody td:first-child { white-space: nowrap; }
+tbody td:first-child, .split th:first-child { white-space: nowrap; }
 td.n { font-family: var(--f-mono); color: var(--blue); width: 2.5em; text-align: center; }
 td.l { text-align: left; }
 .p { color: var(--pending); font-family: var(--f-mono); }
@@ -117,7 +117,7 @@ td.l { text-align: left; }
 .dw-ball circle { fill: var(--paper); stroke: var(--blue); stroke-width: 1.25; }
 .dw-ball text { fill: var(--ink); font-family: var(--f-mono); font-weight: 500; font-size: 13px; text-anchor: middle; dominant-baseline: central; }
 
-@media (max-width: 760px) {
+@media screen and (max-width: 760px) {
   .page { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .rail { padding: 20px 16px; }
   .rail__photo { max-width: 360px; }
@@ -132,6 +132,39 @@ td.l { text-align: left; }
   .doc { padding: 0; gap: 0; }
   .page { box-shadow: none; max-width: none; width: 8.5in; height: 11in; min-height: 0; break-after: page; overflow: hidden; }
 }
+/* Full data (referencias.js) */
+.dw-hit { fill: none; stroke: none; }
+.nav__act { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav button { font: 500 13px var(--f-body); color: var(--navy); background: #fff; border: 0; padding: 5px 12px; cursor: pointer; }
+.nav a[aria-current] { background: #fff; color: var(--navy); }
+.lead { margin: 0; font-size: 14px; color: var(--ink-2); max-width: 60ch; }
+.rail__certs li { text-transform: none; font-weight: 400; font-size: 12px; letter-spacing: 0; padding-left: 10px; position: relative; }
+.rail__certs li::before { content: ""; position: absolute; left: 0; top: .55em; width: 4px; height: 4px; background: var(--cyan); }
+.rail__note { margin: 6px 0 0; font-size: 11px; font-style: italic; color: rgb(255 255 255 / .8); }
+.kv th { background: none; color: var(--ink); text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600; text-align: left; vertical-align: top; width: 34%; border-top: 1px solid var(--line); padding: 5px 8px; }
+.kv td { text-align: left; }
+.kv tr:nth-child(even) th { background: var(--mist); }
+table.compact { font-size: 10.5px; }
+table.compact th { font-size: 9.5px; padding: 4px 5px; }
+table.compact td { padding: 2px 5px; }
+table + .note, .tbl + .note { margin-top: 4px; }
+.warn { margin: 0; padding-left: 16px; font-size: 12px; color: var(--ink-2); }
+.warn li + li { margin-top: 3px; }
+h2.sub { font-size: 12px; margin-top: 10px; }
+/* Fit each sheet to Letter */
+.rail { gap: 12px; padding: 24px 18px 20px; }
+.rail__name { font-size: 34px; }
+.rail ul { gap: 3px; font-size: 12px; }
+.rail__certs li { font-size: 11px; }
+.main { gap: 12px; padding: 24px 28px 18px; }
+h1 { font-size: 26px; }
+.lead, .intro p { font-size: 13px; }
+.feats { font-size: 12.5px; gap: 4px 18px; }
+table { font-size: 12px; }
+td, .kv th { padding: 4px 7px; }
+table.compact td { padding: 1px 5px; }
+table.compact { font-size: 10px; }
+@media print { body { margin: 0; } .page { height: 11in; min-height: 0; overflow: hidden; } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -142,229 +175,99 @@ td.l { text-align: left; }
   </defs>
 </svg>
 
-<nav class="nav" aria-label="Referencias">
+<nav class="nav" aria-label="Fichas técnicas">
   <div class="nav__in">
     <span class="nav__t">Fichas técnicas · Cauce</span>
     <ul id="nav-list"></ul>
+    <div class="nav__act"><a id="nav-back" href="index.html#referencias">Volver</a><button type="button" onclick="print()">Imprimir o guardar PDF</button></div>
   </div>
 </nav>
 
 <main class="doc" id="doc"></main>
 
+<script src="referencias.js"></script>
 <script>
-// Each reference: copy taken from index.html. Every number that is not known yet stays null and prints as "Por confirmar".
-const PENDING = '<span class="p">Por confirmar</span>';
-const DASH = '<span class="p">—</span>';
+// Folleto imprimible: 2 hojas carta por referencia. Datos en referencias.js (los mismos de referencia.html).
+// fichas.html?ref=290 muestra solo esa referencia; sin parámetro muestra las cinco.
+(() => {
+  const C = window.CAUCE;
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const only = C.find(new URLSearchParams(location.search).get('ref'));
+  const list = only ? [only] : C.REFS;
+  if (only) {
+    document.title = `Ficha técnica ${only.code} · Cauce`;
+    document.getElementById('nav-back').href = `referencia.html?ref=${only.slug}`;
+  }
+  document.getElementById('nav-list').innerHTML = C.REFS.map((r) =>
+    `<li><a href="fichas.html?ref=${r.slug}"${r === only ? ' aria-current="page"' : ''}>${r.code}</a></li>`).join('') +
+    `<li><a href="fichas.html"${only ? '' : ' aria-current="page"'}>Todas</a></li>`;
 
-const LAYER = {
-  cubierta:   ['Cubierta', 'Silicona', 'Protege el refuerzo y da el acabado exterior.'],
-  nylon:      ['Refuerzo', 'Nylon', 'Soporta la presión de trabajo.'],
-  nylon1:     ['Primer refuerzo', 'Nylon', 'Soporta la presión de trabajo.'],
-  intermedia: ['Capa intermedia', 'Silicona', 'Separa y une los dos refuerzos de nylon.'],
-  nylon2:     ['Segundo refuerzo', 'Nylon', 'Aumenta la presión que soporta la pared.'],
-  alambre:    ['Alambre en espiral', 'Alambre embebido en silicona', 'Evita que la manguera colapse con vacío.'],
-  interior:   ['Tubo interior', 'Silicona', 'Es la única capa en contacto con el fluido.'],
-  unica:      ['Tubo', 'Silicona', 'Pared de una sola capa, sin refuerzo.'],
-};
+  const table = (t) => `<div class="tbl"><table class="${t.rows.length > 8 ? 'compact' : ''}">
+    <thead><tr>${t.head.map((h) => `<th>${C.th(h)}</th>`).join('')}</tr></thead>
+    <tbody>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+  </table></div>${t.notes.map((n) => `<p class="note">${esc(n)}</p>`).join('')}`;
 
-const REFS = [
-  {
-    code: '601', slug: '601', name: 'Manguera de silicona sin refuerzo',
-    headline: 'Silicona sin refuerzo para baja presión y gravedad',
-    photo: 'img/ref/601-640.webp', photoAlt: 'Rollo de manguera de silicona 601, transparente y sin refuerzo',
-    apps: ['Alimentos y bebidas', 'Farmacia y laboratorio', 'Conducción por gravedad', 'Baja presión'],
-    feats: ['Tubo de silicona de una sola capa', 'Pared translúcida: el fluido se ve por dentro', 'Flexible y fácil de tender', 'Sin refuerzo: para baja presión o gravedad'],
-    intro: [
-      '<strong>La 601</strong> es una manguera de silicona sin refuerzo. Se usa en conducción a baja presión o por gravedad, donde la manguera debe ser flexible y fácil de ver por dentro.',
-      'Al no llevar refuerzo, la pared es una sola capa de silicona. Para líneas con presión de trabajo, vea la 290 o la SR.'
-    ],
-    layers: ['unica'],
-    vacuum: false,
-    draw: { layers: [['sil', 113, 34, 160]], edges: [130, 96] },
-  },
-  {
-    code: '290', slug: '290', name: 'Manguera de silicona con refuerzo en nylon',
-    headline: 'Silicona reforzada con nylon para líneas con presión',
-    photo: 'img/ref/290-640.webp', photoAlt: 'Manguera de silicona 290 enrollada, con el refuerzo de nylon visible en la pared',
-    apps: ['Alimentos y bebidas', 'Farmacia y laboratorio', 'Bombeo', 'Transferencia de líquidos'],
-    feats: ['Refuerzo de nylon entre dos capas de silicona', 'Trabaja con presión en la línea', 'Tubo interior de silicona en contacto con el fluido', 'Cubierta de silicona que protege el refuerzo'],
-    intro: [
-      '<strong>La 290</strong> es una manguera de silicona con refuerzo en nylon, para líneas con presión de trabajo, como bombeo y transferencia de líquidos.',
-      'Tiene tres capas: una cubierta de silicona, un refuerzo de nylon que soporta la presión y un tubo interior de silicona, que es la única capa que toca el fluido.'
-    ],
-    layers: ['cubierta', 'nylon', 'interior'],
-    vacuum: false,
-    draw: { layers: [['sil', 123, 14, 110], ['braid', 110, 12, 160], ['sil', 94, 20, 210]], edges: [130, 116, 104, 84] },
-  },
-  {
-    code: 'SR', slug: 'sr', name: 'Manguera de silicona con doble refuerzo en nylon',
-    headline: 'Doble refuerzo de nylon para mayor presión',
-    photo: 'img/ref/sr-640.webp', photoAlt: 'Rollo de manguera de silicona SR, blanca, con el doble refuerzo de nylon bajo la cubierta',
-    apps: ['Alimentos y bebidas', 'Bombeo', 'Transferencia de líquidos', 'Líneas de mayor presión'],
-    feats: ['Dos refuerzos de nylon en la pared', 'Mayor presión de trabajo que la 290', 'Capa intermedia de silicona entre refuerzos', 'Tubo interior de silicona en contacto con el fluido'],
-    intro: [
-      '<strong>La SR</strong> es una manguera de silicona con doble refuerzo en nylon, para líneas con mayor presión de trabajo que la 290.',
-      'La pared tiene cinco capas: cubierta de silicona, primer refuerzo de nylon, capa intermedia de silicona, segundo refuerzo de nylon y tubo interior de silicona.'
-    ],
-    layers: ['cubierta', 'nylon1', 'intermedia', 'nylon2', 'interior'],
-    vacuum: false,
-    draw: { layers: [['sil', 125, 10, 80], ['braid', 116, 8, 120], ['sil', 108, 8, 160], ['braid', 100, 8, 200], ['sil', 88, 16, 240]], edges: [130, 120, 112, 104, 96, 80] },
-  },
-  {
-    code: 'SRA', slug: 'sra', name: 'Manguera de silicona con refuerzo en alambre',
-    headline: 'Alambre en espiral para succión y descarga',
-    photo: 'img/ref/sra-640.webp', photoAlt: 'Manguera de silicona SRA enrollada, con el alambre en espiral visible en la pared',
-    apps: ['Succión y descarga', 'Líneas con vacío', 'Alimentos y bebidas', 'Trasiego de producto'],
-    feats: ['Alambre en espiral embebido en la pared', 'No colapsa con vacío', 'Para succión y descarga', 'Admite racor sanitario en acero inoxidable 316L'],
-    intro: [
-      '<strong>La SRA</strong> es una manguera de silicona con refuerzo en alambre, para succión y descarga. El alambre en espiral evita que la manguera colapse con vacío.',
-      'Tiene tres capas: cubierta de silicona, alambre en espiral embebido y tubo interior de silicona. Se puede montar con racor sanitario en acero inoxidable 316L.'
-    ],
-    layers: ['cubierta', 'alambre', 'interior'],
-    vacuum: true,
-    draw: { layers: [['sil', 124, 12, 110], ['wire', 109, 18, 160, [118, 100], 57.07], ['sil', 90, 20, 210]], edges: [130, 80] },
-  },
-  {
-    code: 'SNA', slug: 'sna', name: 'Manguera de silicona con refuerzo en nylon y alambre',
-    headline: 'Nylon y alambre para succión y presión en la misma línea',
-    photo: 'img/ref/sna-640.webp', photoAlt: 'Manguera de silicona SNA con refuerzo de nylon y alambre, vista de la boca y del tramado',
-    apps: ['Succión y presión', 'Líneas con vacío', 'Bombeo', 'Alimentos y bebidas'],
-    feats: ['Refuerzo de nylon para la presión', 'Alambre en espiral para el vacío', 'Succión y presión en la misma línea', 'Admite racor sanitario en acero inoxidable 316L'],
-    intro: [
-      '<strong>La SNA</strong> es una manguera de silicona con refuerzo en nylon y alambre, para succión y presión en la misma línea: el nylon soporta la presión y el alambre evita el colapso.',
-      'Tiene cuatro capas: cubierta de silicona, refuerzo de nylon, alambre en espiral embebido y tubo interior de silicona.'
-    ],
-    layers: ['cubierta', 'nylon', 'alambre', 'interior'],
-    vacuum: true,
-    draw: { layers: [['sil', 125, 10, 100], ['braid', 115, 10, 140], ['wire', 103, 14, 180, [96], 53.93], ['sil', 88, 16, 220]], edges: [130, 120, 110, 80] },
-  },
-];
+  const kv = (rows) => `<div class="tbl"><table class="kv"><tbody>${rows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div>`;
 
-function drawing(ref) {
-  const cx = 160, cy = 160;
-  let s = `<svg viewBox="0 0 400 320" role="img" aria-label="Corte transversal de la referencia ${ref.code}">`;
-  s += `<line class="dw-cl" x1="160" y1="18" x2="160" y2="302"/><line class="dw-cl" x1="18" y1="160" x2="226" y2="160"/>`;
-  ref.draw.layers.forEach(([type, r, sw, y, hid, dash], i) => {
-    if (type === 'braid') s += `<circle class="dw-braid" cx="${cx}" cy="${cy}" r="${r}" stroke-width="${sw}"/>`;
-    else s += `<circle class="dw-sil" cx="${cx}" cy="${cy}" r="${r}" stroke-width="${sw}"/>`;
-    if (type === 'wire') {
-      hid.forEach(h => s += `<circle class="dw-hid" cx="${cx}" cy="${cy}" r="${h}"/>`);
-      s += `<circle class="dw-wire" cx="${cx}" cy="${cy}" r="${r}" stroke-width="9" stroke-dasharray="0 ${dash}"/>`;
-    }
-    const x = (cx + Math.sqrt(r * r - (y - cy) ** 2)).toFixed(1);
-    s += `<line class="dw-lead" x1="${x}" y1="${y}" x2="360" y2="${y}"/><circle class="dw-dot" cx="${x}" cy="${y}" r="2.5"/>`;
-    s += `<g class="dw-ball"><circle cx="372" cy="${y}" r="12"/><text x="372" y="${y}">${i + 1}</text></g>`;
-  });
-  ref.draw.edges.forEach(r => s += `<circle class="dw-edge" cx="${cx}" cy="${cy}" r="${r}"/>`);
-  return s + '</svg>';
-}
-
-function rail(ref, page) {
-  return `<aside class="rail">
+  const railTop = (ref) => `
     <img class="rail__logo" src="img/cauce-logo-blanco.svg" alt="Cauce">
     <div>
       <p class="rail__code">REF. ${ref.code}</p>
       <p class="rail__name">${ref.code}</p>
-      <p class="rail__sub">${ref.name}</p>
-    </div>
-    <figure class="rail__photo"><img src="${ref.photo}" alt="${ref.photoAlt}" width="640" height="427"></figure>
-    <div><h3>Aplicaciones</h3><ul>${ref.apps.map(a => `<li>${a}</li>`).join('')}</ul></div>
-    <div class="rail__foot">
-      <p>Muestras y longitudes especiales: consultar con un asesor.</p>
-      <p><strong>Cumplimiento normativo:</strong> ${PENDING}</p>
-      <p>Página ${page} de 2</p>
-    </div>
-  </aside>`;
-}
+      <p class="rail__sub">${esc(ref.name)}</p>
+    </div>`;
 
-function propCols(ref) {
-  // One column per silicone layer type the reference has.
-  if (ref.layers.length === 1) return ['Tubo'];
-  return ['Tubo interior', 'Cubierta'];
-}
-
-function page1(ref) {
-  const cols = propCols(ref);
-  const props = [
-    ['Dureza', 'Shore A'],
-    ['Gravedad específica', '—'],
-    ['Resistencia a la tracción', 'MPa'],
-    ['Elongación a la rotura', '%'],
-    ['Color', '—'],
-  ];
-  const service = [
-    ['Temperatura de trabajo', '°C', 'mín. / máx.'],
-    ['Esterilización con vapor', '—', 'Autoclave, SIP'],
-    ['Limpieza en sitio (CIP)', '—', 'Concentración y temperatura'],
-  ];
-  return `<section class="page" id="ref-${ref.slug}" aria-label="Ficha técnica ${ref.code}, página 1">
-    ${rail(ref, 1)}
+  const page1 = (ref) => `<section class="page" id="ref-${ref.slug}" aria-label="Ficha técnica ${ref.code}, página 1">
+    <aside class="rail">
+      ${railTop(ref)}
+      <figure class="rail__photo"><img src="${ref.photo[0]}" alt="${esc(ref.photoAlt)}" width="640" height="427"></figure>
+      <div><h3>Aplicaciones</h3><ul>${ref.sectors.map(([t]) => `<li>${esc(t)}</li>`).join('')}</ul></div>
+      <div><h3>Certificaciones</h3><ul class="rail__certs">${ref.certs.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>${ref.certsNote ? `<p class="rail__note">${esc(ref.certsNote)}</p>` : ''}</div>
+      
+    </aside>
     <div class="main">
-      <p class="draft"><b>BORRADOR</b> Los valores marcados en naranja están por confirmar con el fabricante.</p>
-      <h1>${ref.headline}</h1>
-      <ul class="feats">${ref.feats.map(f => `<li>${f}</li>`).join('')}</ul>
-      <div class="intro">${ref.intro.map(p => `<p>${p}</p>`).join('')}</div>
-
+      <h1>${esc(ref.headline)}</h1>
+      <p class="lead">${esc(ref.subtitle)}</p>
+      <ul class="feats">${ref.feats.map(([t]) => `<li>${esc(t)}</li>`).join('')}</ul>
+      <div class="intro">${ref.description.map((p, i) => `<p>${i === 0 ? p.replace(/^(La [^ ]+)/, '<strong>$1</strong>') : esc(p)}</p>`).join('')}</div>
       <div>
         <h2>Construcción</h2>
         <div class="split">
-          <figure class="xsec">${drawing(ref)}<figcaption>Corte A-A · sin escala</figcaption></figure>
+          <figure class="xsec">${C.drawing(ref)}<figcaption>Corte A-A · sin escala</figcaption></figure>
           <div class="tbl"><table>
-            <thead><tr><th>N.°</th><th>Capa</th><th>Material</th><th>Función</th></tr></thead>
-            <tbody>${ref.layers.map((k, i) => { const [n, m, f] = LAYER[k]; return `<tr><td class="n">${i + 1}</td><td class="l">${n}</td><td class="l">${m}</td><td class="l">${f}</td></tr>`; }).join('')}</tbody>
-          </table></div>
+            <thead><tr><th>N.°</th><th>Capa</th><th>Material</th></tr></thead>
+            <tbody>${ref.layers.map(([n, m], i) => `<tr><td class="n">${i + 1}</td><td class="l">${esc(n)}</td><td class="l">${esc(m)}</td></tr>`).join('')}</tbody>
+          </table><p class="note">Capas numeradas de afuera hacia adentro.</p></div>
         </div>
       </div>
-
-      <div>
-        <h2>Propiedades físicas</h2>
-        <div class="tbl"><table>
-          <thead><tr><th>Propiedad</th><th>Unidad</th>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead>
-          <tbody>${props.map(([p, u]) => `<tr><td>${p}</td><td>${u}</td>${cols.map(() => `<td>${DASH}</td>`).join('')}</tr>`).join('')}</tbody>
-        </table></div>
-        <p class="note">Valores típicos, solo como guía de diseño. Pruebe la manguera en su aplicación para conocer los valores reales.</p>
-      </div>
-
-      <div>
-        <h2>Condiciones de servicio</h2>
-        <div class="tbl"><table>
-          <thead><tr><th>Condición</th><th>Unidad</th><th>Valor</th><th>Detalle</th></tr></thead>
-          <tbody>${service.map(([c, u, d]) => `<tr><td>${c}</td><td>${u}</td><td>${DASH}</td><td class="l">${d}</td></tr>`).join('')}</tbody>
-        </table></div>
-      </div>
-
-      <div class="pfoot"><span>Cauce · Ficha técnica ${ref.code}</span><span>Borrador · diciembre de 2026</span></div>
+      <div><h2>Condiciones de servicio</h2>${kv(ref.service)}</div>
+      <div class="pfoot"><span>Cauce · Ficha técnica ${ref.code}</span><span>Rev. 12-2026</span></div>
     </div>
   </section>`;
-}
 
-function page2(ref) {
-  const head = ['Código', 'DI<small>pulg</small>', 'DI<small>mm</small>', 'DE<small>mm</small>', 'Pared<small>mm</small>',
-    'P. trabajo<small>bar</small>', 'P. rotura<small>bar</small>'];
-  if (ref.vacuum) head.push('Vacío<small>bar</small>');
-  head.push('Radio de curvatura<small>mm</small>', 'Largo<small>m</small>');
-  const rows = Array.from({ length: 8 }, () =>
-    `<tr><td><span class="p">${ref.code}-___</span></td>${head.slice(1).map(() => `<td>${DASH}</td>`).join('')}</tr>`).join('');
-  return `<section class="page" aria-label="Ficha técnica ${ref.code}, página 2">
-    ${rail(ref, 2)}
-    <div class="main">
-      <div>
-        <h2>Tabla de medidas · ${ref.code}</h2>
-        <div class="tbl"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
-        <p class="legend">DI: diámetro interior. DE: diámetro exterior. Temperatura de referencia de las presiones: por confirmar. Cada fila es una medida del catálogo; ${DASH} = por confirmar.</p>
-        <p class="note">Medidas, longitudes y colores especiales bajo pedido.</p>
-      </div>
+  // Long size tables (601) get their own sheet; the rest goes on the next one.
+  const sheet = (ref, n, body) => `<section class="page" aria-label="Ficha técnica ${ref.code}, página ${n}">
+    <aside class="rail">
+      ${railTop(ref)}
+      <div><h3>Cómo pedirla</h3><p class="rail__sub">Indique la referencia, el diámetro interior, la longitud, el fluido y la temperatura de trabajo. Un asesor confirma la medida y le envía el presupuesto.</p></div>
+      <div class="rail__foot"><p>Muestras, medidas y longitudes especiales: consulte con un asesor.</p></div>
+    </aside>
+    <div class="main">${body}
+      <div class="pfoot"><span>Cauce · Ficha técnica ${ref.code}</span><span>Rev. 12-2026</span></div>
+    </div>
+  </section>`;
 
-      <div>
-        <h2>Cómo pedirla</h2>
-        <div class="intro"><p>Indique la referencia, el diámetro interior, la longitud, el fluido y la temperatura de trabajo. Con esos datos un asesor confirma la medida y le envía el presupuesto.</p></div>
-      </div>
+  const page2 = (ref) => {
+    const tables = ref.tables.map((t, i) => `<div><h2${i ? ' class="sub"' : ''}>${esc(t.title)} · ${ref.code}</h2>${table(t)}</div>`).join('');
+    const rest = restOf(ref);
+    return ref.tables.reduce((n, t) => n + t.rows.length, 0) > 20
+      ? sheet(ref, 2, tables + '<p class="note" style="margin-top:auto">Continúa en la página siguiente.</p>') + sheet(ref, 3, rest)
+      : sheet(ref, 2, tables + rest);
+  };
 
-      <div class="legal">
-        <h3>Garantía</h3>
-        <p>Condiciones de garantía de Representaciones Industriales R.D.V. Ltda.: ${PENDING}.</p>
-      </div>
-
+  const restOf = (ref) => `
+      <div><h2>Presentación y ensambles</h2>${kv(ref.supply)}</div>
+      <div><h2>Advertencias</h2><ul class="warn">${ref.warnings.map((w) => `<li>${esc(w)}</li>`).join('')}<li>Valores típicos, como guía de diseño. Pruebe la manguera en su aplicación.</li></ul></div>
       <div class="contact">
         <div class="contact__brand">
           <img src="img/cauce-logo.svg" alt="Cauce">
@@ -375,14 +278,9 @@ function page2(ref) {
           <p><b>Cali</b>Carrera 4 #21-56<br>(602) 885 1111<br>ventas2@rdv.com.co</p>
           <p><b>Medellín</b>Carrera 66B #38-32<br>(604) 235 0080<br>ventas3@rdv.com.co</p>
         </div>
-        <div class="contact__extra"><span>WhatsApp (+57) 312 378 3525</span><span>www.rdv.com.co</span><span>Lunes a viernes 8:30 a. m. – 5:30 p. m. · Sábado 9:00 a. m. – 12:00 m.</span></div>
-      </div>
+        <div class="contact__extra"><span>WhatsApp (+57) 312 378 3525</span><span>manguerasdesilicona.com</span><span>Lunes a viernes 8:30 a. m. – 5:30 p. m. · Sábado 9:00 a. m. – 12:00 m.</span></div>
+      </div>`;
 
-      <div class="pfoot"><span>Cauce · Ficha técnica ${ref.code}</span><span>Borrador · diciembre de 2026</span></div>
-    </div>
-  </section>`;
-}
-
-document.getElementById('doc').innerHTML = REFS.map(r => page1(r) + page2(r)).join('');
-document.getElementById('nav-list').innerHTML = REFS.map(r => `<li><a href="#ref-${r.slug}">${r.code}</a></li>`).join('');
+  document.getElementById('doc').innerHTML = list.map((r) => page1(r) + page2(r)).join('');
+})();
 </script>
