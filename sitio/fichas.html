@@ -1,0 +1,383 @@
+<title>Fichas técnicas Cauce</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout: one Letter sheet per page (2 per reference), navy side rail like the BEV-A-LINE brochure, blue content column. Single light look on purpose: it is a print document. */
+:root {
+  --navy: #0A3756;
+  --blue: #0B5CAD;
+  --cyan: #13A8DC;
+  --paper: #FFFFFF;
+  --mist: #F2F6F9;
+  --ink: #16283A;
+  --ink-2: #3B4C5C;
+  --label: #5A6B7A;
+  --line: #D3DDE6;
+  --line-2: #8FA6BA;
+  --pending: #B26A00;
+  --draw-fill: #DCE8F3;
+  --desk: #E4EAF0;
+  --f-display: "Chakra Petch", "Arial Narrow", Arial, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--desk); color: var(--ink); font-family: var(--f-body); font-size: 14px; line-height: 1.45; }
+
+/* Screen nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--navy); color: #fff;
+  padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--navy); }
+.nav__in { max-width: 816px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.nav__t { font-family: var(--f-display); font-size: 15px; letter-spacing: .04em; text-transform: uppercase; }
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; }
+.nav a { display: inline-block; font-family: var(--f-mono); font-size: 13px; color: #fff; text-decoration: none; border: 1px solid rgb(255 255 255 / .4); padding: 4px 10px; }
+.nav a:hover, .nav a:focus-visible { background: #fff; color: var(--navy); outline: none; }
+
+.doc { display: flex; flex-direction: column; align-items: center; gap: 28px; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* Sheet */
+.page { width: 100%; max-width: 816px; min-height: 1056px; background: var(--paper); display: grid; grid-template-columns: 232px minmax(0, 1fr);
+  box-shadow: 0 1px 3px rgb(10 55 86 / .18); scroll-margin-top: 64px; }
+.rail { background: var(--navy); color: #fff; padding: 28px 20px 24px; display: flex; flex-direction: column; gap: 18px; }
+.rail__logo { width: 120px; height: auto; }
+.rail__code { font-family: var(--f-mono); font-size: 13px; color: var(--cyan); letter-spacing: .08em; margin: 0; }
+.rail__name { font-family: var(--f-display); font-size: 40px; line-height: 1; margin: 2px 0 0; letter-spacing: .02em; }
+.rail__sub { margin: 6px 0 0; font-size: 13px; color: rgb(255 255 255 / .85); }
+.rail__photo { margin: 0; border: 1px solid rgb(255 255 255 / .5); padding: 4px; }
+.rail__photo img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.rail h3 { font-family: var(--f-body); font-weight: 600; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 6px; color: var(--cyan); }
+.rail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .03em; }
+.rail__foot { margin-top: auto; display: grid; gap: 8px; font-size: 11.5px; color: rgb(255 255 255 / .85); }
+.rail__foot p { margin: 0; }
+.rail__foot strong { color: #fff; }
+
+.main { padding: 28px 32px 22px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.draft { display: flex; gap: 8px; align-items: baseline; font-size: 12px; color: var(--pending); border: 1px solid currentColor; padding: 6px 10px; margin: 0; }
+.draft b { font-family: var(--f-mono); font-weight: 500; letter-spacing: .06em; }
+h1 { font-family: var(--f-display); color: var(--blue); font-size: 30px; line-height: 1.08; margin: 0; text-transform: uppercase; text-wrap: balance; }
+h2 { font-family: var(--f-body); font-weight: 600; color: var(--blue); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; }
+.feats { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; font-weight: 600; font-size: 13px; }
+.feats li { padding-left: 14px; position: relative; }
+.feats li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; background: var(--cyan); }
+.intro p { margin: 0 0 8px; max-width: 65ch; color: var(--ink-2); }
+.intro p:last-child { margin-bottom: 0; }
+.intro strong { color: var(--ink); }
+
+.split { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 18px; align-items: start; }
+.xsec { margin: 0; border: 1px solid var(--line-2); padding: 4px; }
+.xsec svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.xsec figcaption { font-family: var(--f-mono); font-size: 11px; color: var(--label); text-align: center; padding-top: 4px; }
+
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; border: 1px solid var(--blue); }
+th { background: var(--blue); color: #fff; font-weight: 600; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; text-align: center; padding: 6px 8px; vertical-align: bottom; }
+th:first-child, td:first-child { text-align: left; }
+th small { display: block; font-weight: 500; letter-spacing: 0; text-transform: none; opacity: .85; }
+td { padding: 5px 8px; text-align: center; border-top: 1px solid var(--line); }
+tbody tr:nth-child(even) td { background: var(--mist); }
+td.n { font-family: var(--f-mono); color: var(--blue); width: 2.5em; text-align: center; }
+td.l { text-align: left; }
+.p { color: var(--pending); font-family: var(--f-mono); }
+.note { font-size: 11px; font-style: italic; color: var(--label); margin: 6px 0 0; }
+.legend { font-size: 11.5px; color: var(--label); margin: 6px 0 0; }
+.legend .p { font-style: normal; }
+
+.contact { margin-top: auto; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px 24px; align-items: start; border-top: 2px solid var(--blue); padding-top: 14px; font-size: 11.5px; color: var(--ink-2); }
+.contact__brand img { width: 140px; height: auto; display: block; }
+.contact__brand p { margin: 6px 0 0; font-size: 11px; color: var(--label); }
+.offices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.offices p { margin: 0; }
+.offices b { display: block; color: var(--ink); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+.contact__extra { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.legal { font-size: 10.5px; color: var(--label); }
+.legal h3 { font-size: 10.5px; margin: 0 0 2px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); }
+.legal p { margin: 0; }
+.pfoot { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--label); border-top: 1px solid var(--line); padding-top: 6px; }
+
+/* Cross-section drawing */
+.dw-edge { fill: none; stroke: var(--blue); stroke-width: 1.5; }
+.dw-sil { fill: none; stroke: var(--draw-fill); }
+.dw-braid { fill: none; stroke: url(#hatch-braid); }
+.dw-wire { fill: none; stroke: var(--blue); stroke-linecap: round; }
+.dw-hatch { stroke: var(--cyan); stroke-width: 1.25; }
+.dw-cl { fill: none; stroke: var(--line-2); stroke-width: 1; stroke-dasharray: 16 4 2 4; }
+.dw-hid { fill: none; stroke: var(--line-2); stroke-width: 1; stroke-dasharray: 6 4; }
+.dw-lead { fill: none; stroke: var(--blue); stroke-width: 1; }
+.dw-dot { fill: var(--blue); }
+.dw-ball circle { fill: var(--paper); stroke: var(--blue); stroke-width: 1.25; }
+.dw-ball text { fill: var(--ink); font-family: var(--f-mono); font-weight: 500; font-size: 13px; text-anchor: middle; dominant-baseline: central; }
+
+@media (max-width: 760px) {
+  .page { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .rail { padding: 20px 16px; }
+  .rail__photo { max-width: 360px; }
+  .main { padding: 20px 16px; }
+  .feats, .split, .offices, .contact { grid-template-columns: minmax(0, 1fr); }
+  .xsec { max-width: 260px; }
+}
+@media print {
+  @page { size: letter; margin: 0; }
+  body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .nav, body::before { display: none; }
+  .doc { padding: 0; gap: 0; }
+  .page { box-shadow: none; max-width: none; width: 8.5in; height: 11in; min-height: 0; break-after: page; overflow: hidden; }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="hatch-braid" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line class="dw-hatch" x1="0" y1="0" x2="0" y2="7"/><line class="dw-hatch" x1="0" y1="0" x2="7" y2="0"/>
+    </pattern>
+  </defs>
+</svg>
+
+<nav class="nav" aria-label="Referencias">
+  <div class="nav__in">
+    <span class="nav__t">Fichas técnicas · Cauce</span>
+    <ul id="nav-list"></ul>
+  </div>
+</nav>
+
+<main class="doc" id="doc"></main>
+
+<script>
+// Each reference: copy taken from index.html. Every number that is not known yet stays null and prints as "Por confirmar".
+const PENDING = '<span class="p">Por confirmar</span>';
+const DASH = '<span class="p">—</span>';
+
+const LAYER = {
+  cubierta:   ['Cubierta', 'Silicona', 'Protege el refuerzo y da el acabado exterior.'],
+  nylon:      ['Refuerzo', 'Nylon', 'Soporta la presión de trabajo.'],
+  nylon1:     ['Primer refuerzo', 'Nylon', 'Soporta la presión de trabajo.'],
+  intermedia: ['Capa intermedia', 'Silicona', 'Separa y une los dos refuerzos de nylon.'],
+  nylon2:     ['Segundo refuerzo', 'Nylon', 'Aumenta la presión que soporta la pared.'],
+  alambre:    ['Alambre en espiral', 'Alambre embebido en silicona', 'Evita que la manguera colapse con vacío.'],
+  interior:   ['Tubo interior', 'Silicona', 'Es la única capa en contacto con el fluido.'],
+  unica:      ['Tubo', 'Silicona', 'Pared de una sola capa, sin refuerzo.'],
+};
+
+const REFS = [
+  {
+    code: '601', slug: '601', name: 'Manguera de silicona sin refuerzo',
+    headline: 'Silicona sin refuerzo para baja presión y gravedad',
+    photo: 'img/ref/601-640.webp', photoAlt: 'Rollo de manguera de silicona 601, transparente y sin refuerzo',
+    apps: ['Alimentos y bebidas', 'Farmacia y laboratorio', 'Conducción por gravedad', 'Baja presión'],
+    feats: ['Tubo de silicona de una sola capa', 'Pared translúcida: el fluido se ve por dentro', 'Flexible y fácil de tender', 'Sin refuerzo: para baja presión o gravedad'],
+    intro: [
+      '<strong>La 601</strong> es una manguera de silicona sin refuerzo. Se usa en conducción a baja presión o por gravedad, donde la manguera debe ser flexible y fácil de ver por dentro.',
+      'Al no llevar refuerzo, la pared es una sola capa de silicona. Para líneas con presión de trabajo, vea la 290 o la SR.'
+    ],
+    layers: ['unica'],
+    vacuum: false,
+    draw: { layers: [['sil', 113, 34, 160]], edges: [130, 96] },
+  },
+  {
+    code: '290', slug: '290', name: 'Manguera de silicona con refuerzo en nylon',
+    headline: 'Silicona reforzada con nylon para líneas con presión',
+    photo: 'img/ref/290-640.webp', photoAlt: 'Manguera de silicona 290 enrollada, con el refuerzo de nylon visible en la pared',
+    apps: ['Alimentos y bebidas', 'Farmacia y laboratorio', 'Bombeo', 'Transferencia de líquidos'],
+    feats: ['Refuerzo de nylon entre dos capas de silicona', 'Trabaja con presión en la línea', 'Tubo interior de silicona en contacto con el fluido', 'Cubierta de silicona que protege el refuerzo'],
+    intro: [
+      '<strong>La 290</strong> es una manguera de silicona con refuerzo en nylon, para líneas con presión de trabajo, como bombeo y transferencia de líquidos.',
+      'Tiene tres capas: una cubierta de silicona, un refuerzo de nylon que soporta la presión y un tubo interior de silicona, que es la única capa que toca el fluido.'
+    ],
+    layers: ['cubierta', 'nylon', 'interior'],
+    vacuum: false,
+    draw: { layers: [['sil', 123, 14, 110], ['braid', 110, 12, 160], ['sil', 94, 20, 210]], edges: [130, 116, 104, 84] },
+  },
+  {
+    code: 'SR', slug: 'sr', name: 'Manguera de silicona con doble refuerzo en nylon',
+    headline: 'Doble refuerzo de nylon para mayor presión',
+    photo: 'img/ref/sr-640.webp', photoAlt: 'Rollo de manguera de silicona SR, blanca, con el doble refuerzo de nylon bajo la cubierta',
+    apps: ['Alimentos y bebidas', 'Bombeo', 'Transferencia de líquidos', 'Líneas de mayor presión'],
+    feats: ['Dos refuerzos de nylon en la pared', 'Mayor presión de trabajo que la 290', 'Capa intermedia de silicona entre refuerzos', 'Tubo interior de silicona en contacto con el fluido'],
+    intro: [
+      '<strong>La SR</strong> es una manguera de silicona con doble refuerzo en nylon, para líneas con mayor presión de trabajo que la 290.',
+      'La pared tiene cinco capas: cubierta de silicona, primer refuerzo de nylon, capa intermedia de silicona, segundo refuerzo de nylon y tubo interior de silicona.'
+    ],
+    layers: ['cubierta', 'nylon1', 'intermedia', 'nylon2', 'interior'],
+    vacuum: false,
+    draw: { layers: [['sil', 125, 10, 80], ['braid', 116, 8, 120], ['sil', 108, 8, 160], ['braid', 100, 8, 200], ['sil', 88, 16, 240]], edges: [130, 120, 112, 104, 96, 80] },
+  },
+  {
+    code: 'SRA', slug: 'sra', name: 'Manguera de silicona con refuerzo en alambre',
+    headline: 'Alambre en espiral para succión y descarga',
+    photo: 'img/ref/sra-640.webp', photoAlt: 'Manguera de silicona SRA enrollada, con el alambre en espiral visible en la pared',
+    apps: ['Succión y descarga', 'Líneas con vacío', 'Alimentos y bebidas', 'Trasiego de producto'],
+    feats: ['Alambre en espiral embebido en la pared', 'No colapsa con vacío', 'Para succión y descarga', 'Admite racor sanitario en acero inoxidable 316L'],
+    intro: [
+      '<strong>La SRA</strong> es una manguera de silicona con refuerzo en alambre, para succión y descarga. El alambre en espiral evita que la manguera colapse con vacío.',
+      'Tiene tres capas: cubierta de silicona, alambre en espiral embebido y tubo interior de silicona. Se puede montar con racor sanitario en acero inoxidable 316L.'
+    ],
+    layers: ['cubierta', 'alambre', 'interior'],
+    vacuum: true,
+    draw: { layers: [['sil', 124, 12, 110], ['wire', 109, 18, 160, [118, 100], 57.07], ['sil', 90, 20, 210]], edges: [130, 80] },
+  },
+  {
+    code: 'SNA', slug: 'sna', name: 'Manguera de silicona con refuerzo en nylon y alambre',
+    headline: 'Nylon y alambre para succión y presión en la misma línea',
+    photo: 'img/ref/sna-640.webp', photoAlt: 'Manguera de silicona SNA con refuerzo de nylon y alambre, vista de la boca y del tramado',
+    apps: ['Succión y presión', 'Líneas con vacío', 'Bombeo', 'Alimentos y bebidas'],
+    feats: ['Refuerzo de nylon para la presión', 'Alambre en espiral para el vacío', 'Succión y presión en la misma línea', 'Admite racor sanitario en acero inoxidable 316L'],
+    intro: [
+      '<strong>La SNA</strong> es una manguera de silicona con refuerzo en nylon y alambre, para succión y presión en la misma línea: el nylon soporta la presión y el alambre evita el colapso.',
+      'Tiene cuatro capas: cubierta de silicona, refuerzo de nylon, alambre en espiral embebido y tubo interior de silicona.'
+    ],
+    layers: ['cubierta', 'nylon', 'alambre', 'interior'],
+    vacuum: true,
+    draw: { layers: [['sil', 125, 10, 100], ['braid', 115, 10, 140], ['wire', 103, 14, 180, [96], 53.93], ['sil', 88, 16, 220]], edges: [130, 120, 110, 80] },
+  },
+];
+
+function drawing(ref) {
+  const cx = 160, cy = 160;
+  let s = `<svg viewBox="0 0 400 320" role="img" aria-label="Corte transversal de la referencia ${ref.code}">`;
+  s += `<line class="dw-cl" x1="160" y1="18" x2="160" y2="302"/><line class="dw-cl" x1="18" y1="160" x2="226" y2="160"/>`;
+  ref.draw.layers.forEach(([type, r, sw, y, hid, dash], i) => {
+    if (type === 'braid') s += `<circle class="dw-braid" cx="${cx}" cy="${cy}" r="${r}" stroke-width="${sw}"/>`;
+    else s += `<circle class="dw-sil" cx="${cx}" cy="${cy}" r="${r}" stroke-width="${sw}"/>`;
+    if (type === 'wire') {
+      hid.forEach(h => s += `<circle class="dw-hid" cx="${cx}" cy="${cy}" r="${h}"/>`);
+      s += `<circle class="dw-wire" cx="${cx}" cy="${cy}" r="${r}" stroke-width="9" stroke-dasharray="0 ${dash}"/>`;
+    }
+    const x = (cx + Math.sqrt(r * r - (y - cy) ** 2)).toFixed(1);
+    s += `<line class="dw-lead" x1="${x}" y1="${y}" x2="360" y2="${y}"/><circle class="dw-dot" cx="${x}" cy="${y}" r="2.5"/>`;
+    s += `<g class="dw-ball"><circle cx="372" cy="${y}" r="12"/><text x="372" y="${y}">${i + 1}</text></g>`;
+  });
+  ref.draw.edges.forEach(r => s += `<circle class="dw-edge" cx="${cx}" cy="${cy}" r="${r}"/>`);
+  return s + '</svg>';
+}
+
+function rail(ref, page) {
+  return `<aside class="rail">
+    <img class="rail__logo" src="img/cauce-logo-blanco.svg" alt="Cauce">
+    <div>
+      <p class="rail__code">REF. ${ref.code}</p>
+      <p class="rail__name">${ref.code}</p>
+      <p class="rail__sub">${ref.name}</p>
+    </div>
+    <figure class="rail__photo"><img src="${ref.photo}" alt="${ref.photoAlt}" width="640" height="427"></figure>
+    <div><h3>Aplicaciones</h3><ul>${ref.apps.map(a => `<li>${a}</li>`).join('')}</ul></div>
+    <div class="rail__foot">
+      <p>Muestras y longitudes especiales: consultar con un asesor.</p>
+      <p><strong>Cumplimiento normativo:</strong> ${PENDING}</p>
+      <p>Página ${page} de 2</p>
+    </div>
+  </aside>`;
+}
+
+function propCols(ref) {
+  // One column per silicone layer type the reference has.
+  if (ref.layers.length === 1) return ['Tubo'];
+  return ['Tubo interior', 'Cubierta'];
+}
+
+function page1(ref) {
+  const cols = propCols(ref);
+  const props = [
+    ['Dureza', 'Shore A'],
+    ['Gravedad específica', '—'],
+    ['Resistencia a la tracción', 'MPa'],
+    ['Elongación a la rotura', '%'],
+    ['Color', '—'],
+  ];
+  const service = [
+    ['Temperatura de trabajo', '°C', 'mín. / máx.'],
+    ['Esterilización con vapor', '—', 'Autoclave, SIP'],
+    ['Limpieza en sitio (CIP)', '—', 'Concentración y temperatura'],
+  ];
+  return `<section class="page" id="ref-${ref.slug}" aria-label="Ficha técnica ${ref.code}, página 1">
+    ${rail(ref, 1)}
+    <div class="main">
+      <p class="draft"><b>BORRADOR</b> Los valores marcados en naranja están por confirmar con el fabricante.</p>
+      <h1>${ref.headline}</h1>
+      <ul class="feats">${ref.feats.map(f => `<li>${f}</li>`).join('')}</ul>
+      <div class="intro">${ref.intro.map(p => `<p>${p}</p>`).join('')}</div>
+
+      <div>
+        <h2>Construcción</h2>
+        <div class="split">
+          <figure class="xsec">${drawing(ref)}<figcaption>Corte A-A · sin escala</figcaption></figure>
+          <div class="tbl"><table>
+            <thead><tr><th>N.°</th><th>Capa</th><th>Material</th><th>Función</th></tr></thead>
+            <tbody>${ref.layers.map((k, i) => { const [n, m, f] = LAYER[k]; return `<tr><td class="n">${i + 1}</td><td class="l">${n}</td><td class="l">${m}</td><td class="l">${f}</td></tr>`; }).join('')}</tbody>
+          </table></div>
+        </div>
+      </div>
+
+      <div>
+        <h2>Propiedades físicas</h2>
+        <div class="tbl"><table>
+          <thead><tr><th>Propiedad</th><th>Unidad</th>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead>
+          <tbody>${props.map(([p, u]) => `<tr><td>${p}</td><td>${u}</td>${cols.map(() => `<td>${DASH}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table></div>
+        <p class="note">Valores típicos, solo como guía de diseño. Pruebe la manguera en su aplicación para conocer los valores reales.</p>
+      </div>
+
+      <div>
+        <h2>Condiciones de servicio</h2>
+        <div class="tbl"><table>
+          <thead><tr><th>Condición</th><th>Unidad</th><th>Valor</th><th>Detalle</th></tr></thead>
+          <tbody>${service.map(([c, u, d]) => `<tr><td>${c}</td><td>${u}</td><td>${DASH}</td><td class="l">${d}</td></tr>`).join('')}</tbody>
+        </table></div>
+      </div>
+
+      <div class="pfoot"><span>Cauce · Ficha técnica ${ref.code}</span><span>Borrador · diciembre de 2026</span></div>
+    </div>
+  </section>`;
+}
+
+function page2(ref) {
+  const head = ['Código', 'DI<small>pulg</small>', 'DI<small>mm</small>', 'DE<small>mm</small>', 'Pared<small>mm</small>',
+    'P. trabajo<small>bar</small>', 'P. rotura<small>bar</small>'];
+  if (ref.vacuum) head.push('Vacío<small>bar</small>');
+  head.push('Radio de curvatura<small>mm</small>', 'Largo<small>m</small>');
+  const rows = Array.from({ length: 8 }, () =>
+    `<tr><td><span class="p">${ref.code}-___</span></td>${head.slice(1).map(() => `<td>${DASH}</td>`).join('')}</tr>`).join('');
+  return `<section class="page" aria-label="Ficha técnica ${ref.code}, página 2">
+    ${rail(ref, 2)}
+    <div class="main">
+      <div>
+        <h2>Tabla de medidas · ${ref.code}</h2>
+        <div class="tbl"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+        <p class="legend">DI: diámetro interior. DE: diámetro exterior. Temperatura de referencia de las presiones: por confirmar. Cada fila es una medida del catálogo; ${DASH} = por confirmar.</p>
+        <p class="note">Medidas, longitudes y colores especiales bajo pedido.</p>
+      </div>
+
+      <div>
+        <h2>Cómo pedirla</h2>
+        <div class="intro"><p>Indique la referencia, el diámetro interior, la longitud, el fluido y la temperatura de trabajo. Con esos datos un asesor confirma la medida y le envía el presupuesto.</p></div>
+      </div>
+
+      <div class="legal">
+        <h3>Garantía</h3>
+        <p>Condiciones de garantía de Representaciones Industriales R.D.V. Ltda.: ${PENDING}.</p>
+      </div>
+
+      <div class="contact">
+        <div class="contact__brand">
+          <img src="img/cauce-logo.svg" alt="Cauce">
+          <p>Una línea de Representaciones Industriales R.D.V. Ltda.</p>
+        </div>
+        <div class="offices">
+          <p><b>Bogotá</b>Calle 17 #28-A-00<br>(601) 360 7188<br>ventas@rdv.com.co</p>
+          <p><b>Cali</b>Carrera 4 #21-56<br>(602) 885 1111<br>ventas2@rdv.com.co</p>
+          <p><b>Medellín</b>Carrera 66B #38-32<br>(604) 235 0080<br>ventas3@rdv.com.co</p>
+        </div>
+        <div class="contact__extra"><span>WhatsApp (+57) 312 378 3525</span><span>www.rdv.com.co</span><span>Lunes a viernes 8:30 a. m. – 5:30 p. m. · Sábado 9:00 a. m. – 12:00 m.</span></div>
+      </div>
+
+      <div class="pfoot"><span>Cauce · Ficha técnica ${ref.code}</span><span>Borrador · diciembre de 2026</span></div>
+    </div>
+  </section>`;
+}
+
+document.getElementById('doc').innerHTML = REFS.map(r => page1(r) + page2(r)).join('');
+document.getElementById('nav-list').innerHTML = REFS.map(r => `<li><a href="#ref-${r.slug}">${r.code}</a></li>`).join('');
+</script>
