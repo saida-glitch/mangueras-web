@@ -199,7 +199,7 @@ Logos Cauce (SVG), logo RDV blanco (respaldo, `img/logo-rdv-blanco.png`) y plano
 ### 12.1. Páginas de referencia y fichas (04-12-2026)
 - [`referencias.js`](referencias.js): datos de las 5 referencias, tomados de las fichas en PDF de la carpeta `FT/` (no se publican; son de RDV). Lo usan las dos páginas de abajo.
 - [`referencia.html`](referencia.html)`?ref=601|290|sr|sra|sna`: página de cada referencia, al estilo de la página de producto de referencia (AdvantaPure): datos clave, Aplicaciones y Características en dos columnas, descripción, construcción en corte, condiciones de servicio, certificaciones, tabla de medidas, presentación, advertencias y otras referencias. Botones "Folleto de este producto" y "Solicitar un presupuesto".
-- [`fichas.html`](fichas.html)`?ref=…`: folleto imprimible en hojas carta (2 por referencia; 3 en la 601 por su tabla de 35 medidas), con botón "Imprimir o guardar PDF".
+- [`fichas.html`](fichas.html)`?ref=…`: folleto imprimible en hojas carta (2 por referencia; 3 en la 601 por su tabla de 34 medidas), con botón "Guardar PDF o imprimir".
 - Capas según los PDF: la SR pasa a 3 capas (cubierta blanca, doble trenzado, tubo interior) y en la SNA el alambre va por fuera de la malla de nylon. El selector de `index.html` se ajustó igual.
 - Códigos de la 601: se usan "601-DI-DE" (p. ej. 601-0030-0160) en lugar de los "SSR-…" del PDF (confirmado 04-12-2026).
 - Por confirmar: la ficha de la 290 dice "hasta 200 psi" pero su tabla llega a 175 psi; la de la SNA dice "hasta 380 psi" en exterior liso pero su tabla llega a 315 psi (en la página se usaron los valores de las tablas); los certificados de la SRA están marcados por confirmar por lote, como dice su PDF.

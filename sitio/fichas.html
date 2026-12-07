@@ -179,7 +179,7 @@ table.compact { font-size: 10px; }
   <div class="nav__in">
     <span class="nav__t">Fichas técnicas · Cauce</span>
     <ul id="nav-list"></ul>
-    <div class="nav__act"><a id="nav-back" href="index.html#referencias">Volver</a><button type="button" onclick="print()">Imprimir o guardar PDF</button></div>
+    <div class="nav__act"><a id="nav-back" href="index.html#referencias">Volver</a><button type="button" onclick="print()">Guardar PDF o imprimir</button></div>
   </div>
 </nav>
 
@@ -217,10 +217,29 @@ table.compact { font-size: 10px; }
       <p class="rail__sub">${esc(ref.name)}</p>
     </div>`;
 
+  // Foto de la columna: manguera vertical. El recuadro mide unos 186 × 427 px, así que la foto se ve completa de
+  // arriba a abajo (racor y marca impresa) y solo se recortan los lados. x = object-position horizontal que pone el
+  // eje de la manguera en el centro: (640·c − 93) / 454, con c = eje medido como fracción del ancho de la foto.
+  const RAIL_PHOTO = {
+    '290': { src: 'img/ref/290-ficha-800.webp', x: '50%', alt: 'Manguera de silicona 290 con refuerzo de nylon y racor sanitario de acero inoxidable, en vertical, con la marca impresa a lo largo' },
+    '601': { src: 'img/ref/601-ficha-800.webp', x: '50%', alt: 'Tubo de silicona 601 sin refuerzo, translúcido, en vertical, con la marca impresa a lo largo' },
+    sr:    { src: 'img/ref/sr-ficha-800.webp',  x: '50%', alt: 'Manguera de silicona SR blanca con racor sanitario de acero inoxidable, en vertical, con la marca impresa a lo largo' },
+    sna:   { b: true, x: '40%' },   // foto del racor; eje en 43 %
+    sra:   { b: true, x: '53.5%' }, // foto del racor; eje en 52,5 %
+  };
+  const railPhoto = (ref) => {
+    const o = RAIL_PHOTO[ref.slug] || {};
+    const useB = o.b && ref.photoB;
+    const src = o.src || (useB ? ref.photoB[0] : ref.photo[0]);
+    const alt = o.alt || (useB ? ref.photoBAlt : ref.photoAlt);
+    const style = o.x ? ` style="object-position: ${o.x} 50%;"` : '';
+    return `<figure class="rail__photo"><img src="${src}" alt="${esc(alt)}" width="640" height="427"${style}></figure>`;
+  };
+
   const page1 = (ref) => `<section class="page" id="ref-${ref.slug}" aria-label="Ficha técnica ${ref.code}, página 1">
     <aside class="rail">
       ${railTop(ref)}
-      <figure class="rail__photo"><img src="${ref.photo[0]}" alt="${esc(ref.photoAlt)}" width="640" height="427"></figure>
+      ${railPhoto(ref)}
       <div><h3>Aplicaciones</h3><ul>${ref.sectors.map(([t]) => `<li>${esc(t)}</li>`).join('')}</ul></div>
       <div><h3>Certificaciones</h3><ul class="rail__certs">${ref.certs.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>${ref.certsNote ? `<p class="rail__note">${esc(ref.certsNote)}</p>` : ''}</div>
       
