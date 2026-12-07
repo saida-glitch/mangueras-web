@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://manguerasdesilicona.com/sitemap.xml

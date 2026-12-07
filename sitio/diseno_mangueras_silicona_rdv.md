@@ -198,7 +198,7 @@ Logos Cauce (SVG), logo RDV blanco (respaldo, `img/logo-rdv-blanco.png`) y plano
 
 ### 12.1. Páginas de referencia y fichas (04-12-2026)
 - [`referencias.js`](referencias.js): datos de las 5 referencias, tomados de las fichas en PDF de la carpeta `FT/` (no se publican; son de RDV). Lo usan las dos páginas de abajo.
-- [`referencia.html`](referencia.html)`?ref=601|290|sr|sra|sna`: página de cada referencia, al estilo de la página de producto de referencia (AdvantaPure): datos clave, Aplicaciones y Características en dos columnas, descripción, construcción en corte, condiciones de servicio, certificaciones, tabla de medidas, presentación, advertencias y otras referencias. Botones "Folleto de este producto" y "Solicitar un presupuesto".
+- `manguera-silicona-601|290|sr|sra|sna.html` (antes `referencia.html?ref=…`, que ahora solo redirige): página fija de cada referencia, generada con `herramientas/generar-sitio.cjs` desde `referencias.js`, al estilo de la página de producto de referencia (AdvantaPure): datos clave, Aplicaciones y Características en dos columnas, descripción, construcción en corte, condiciones de servicio, certificaciones, tabla de medidas, presentación, advertencias y otras referencias. Botones "Folleto de este producto" y "Solicitar un presupuesto".
 - [`fichas.html`](fichas.html)`?ref=…`: folleto imprimible en hojas carta (2 por referencia; 3 en la 601 por su tabla de 34 medidas), con botón "Guardar PDF o imprimir".
 - Capas según los PDF: la SR pasa a 3 capas (cubierta blanca, doble trenzado, tubo interior) y en la SNA el alambre va por fuera de la malla de nylon. El selector de `index.html` se ajustó igual.
 - Códigos de la 601: se usan "601-DI-DE" (p. ej. 601-0030-0160) en lugar de los "SSR-…" del PDF (confirmado 04-12-2026).
@@ -209,6 +209,15 @@ Logos Cauce (SVG), logo RDV blanco (respaldo, `img/logo-rdv-blanco.png`) y plano
 1. Confirmar "Cauce" en SIPI (SIC), clases 17 y 35, y radicar la solicitud de registro.
 2. Confirmar capas y usos de las 5 referencias.
 3. Fichas técnicas: cargadas desde los PDF de `FT/` (04-12-2026). Falta confirmar los puntos de la sección 12.1.
-4. Destino del formulario (`data-endpoint`).
+4. Destino del formulario (`data-endpoint`). Mientras falte, el formulario abre el correo del visitante con la solicitud escrita para ventas@rdv.com.co.
 5. Publicar en manguerasdesilicona.com.
 6. Revisión jurídica de `privacidad.html` (ya enlaza la política de datos de RDV).
+
+## 13. Producción (07-12-2026)
+
+- Páginas fijas por referencia (`manguera-silicona-*.html`) con el contenido en el HTML, título y descripción propios, dirección canónica, vista previa para compartir (`img/og/*.jpg`, 1200 × 630) y datos estructurados (Product y BreadcrumbList).
+- `index.html`: dirección canónica, vista previa para compartir y datos estructurados de la empresa (Organization con las tres sedes y el horario) y del sitio (WebSite).
+- `robots.txt`, `sitemap.xml` (generado), `site.webmanifest`, íconos PNG (`apple-touch-icon.png`, `icon-192.png`, `icon-512.png`) y `404.html`.
+- `fichas.html` y `referencia.html` no se indexan (`noindex`): el folleto repite el contenido de las páginas de referencia.
+- Formulario: campo trampa `sitio_web` contra robots y envío por correo mientras no haya `data-endpoint`.
+- Publicación: `.github/workflows/pages.yml` genera las páginas y publica `sitio/` sin los `.md`. Pasos de GitHub y DNS en `herramientas/LEAME.md`.

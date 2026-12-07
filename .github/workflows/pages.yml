@@ -1,10 +1,12 @@
-# Publishes the sitio/ folder to GitHub Pages on every push to main.
+# Publishes the site to GitHub Pages on every push to main.
+# 1. Regenerates the reference pages and sitemap from sitio/referencias.js (herramientas/generar-sitio.cjs).
+# 2. Copies sitio/ to _site without the internal documents (*.md), so they are never public.
 name: Publicar sitio
 
 on:
   push:
     branches: [main]
-    paths: ["sitio/**", ".github/workflows/pages.yml"]
+    paths: ["sitio/**", "herramientas/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -24,9 +26,18 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history: the sitemap dates come from git
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generar páginas de referencia y sitemap
+        run: node herramientas/generar-sitio.cjs
+      - name: Copiar el sitio sin documentos internos
+        run: rsync -a --exclude '*.md' --exclude '_*' sitio/ _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: sitio
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

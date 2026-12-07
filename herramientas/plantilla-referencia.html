@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+{{SEO}}
+<link rel="icon" href="img/cauce-icono.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0A3756">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="cookies.js" defer></script>
+</head>
+<body class="page-ref">
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<svg class="visually-hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="hatch-braid" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line class="dw-hatch" x1="0" y1="0" x2="0" y2="7"/><line class="dw-hatch" x1="0" y1="0" x2="7" y2="0"/>
+    </pattern>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V6M6 12l6-6 6 6"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="container nav__in">
+    <a class="nav__logo" href="index.html" aria-label="Cauce, página de inicio">
+      <img src="img/cauce-logo.svg" width="230" height="48" alt="Cauce">
+    </a>
+    <nav class="nav__links" aria-label="Principal">
+      <a href="index.html#referencias">Referencias</a>
+      <a href="index.html#aplicaciones">Aplicaciones</a>
+      <a class="btn" href="{{QUOTE}}" data-quote><span>Contacte<span class="nav__long"> a un experto</span></span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{{MAIN}}
+</main>
+
+<footer class="foot band-dark">
+  <div class="container">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <img src="img/cauce-logo-blanco.svg" width="230" height="48" alt="Cauce" loading="lazy">
+        <p>Mangueras de silicona sin refuerzo y reforzadas con nylon y alambre.</p>
+        <a class="endorse" href="https://www.rdv.com.co" rel="noopener">
+          <span>Una línea de</span>
+          <img src="img/logo-rdv-blanco.png" width="1750" height="448" alt="Representaciones Industriales R.D.V. Ltda." loading="lazy">
+        </a>
+      </div>
+      <div class="branches">
+        <address class="branch">
+          <p class="branch__tag">Oficina principal</p>
+          <h3>Bogotá</h3>
+          <p><svg aria-hidden="true"><use href="#i-pin"/></svg>Calle 17 #28-A-00</p>
+          <a href="tel:+576013607188"><svg aria-hidden="true"><use href="#i-phone"/></svg>(601) 360 7188</a>
+          <a href="mailto:ventas@rdv.com.co"><svg aria-hidden="true"><use href="#i-mail"/></svg>ventas@rdv.com.co</a>
+        </address>
+        <address class="branch">
+          <p class="branch__tag">Sucursal</p>
+          <h3>Cali</h3>
+          <p><svg aria-hidden="true"><use href="#i-pin"/></svg>Carrera 4 #21-56</p>
+          <a href="tel:+576028851111"><svg aria-hidden="true"><use href="#i-phone"/></svg>(602) 885 1111</a>
+          <a href="mailto:ventas2@rdv.com.co"><svg aria-hidden="true"><use href="#i-mail"/></svg>ventas2@rdv.com.co</a>
+        </address>
+        <address class="branch">
+          <p class="branch__tag">Sucursal</p>
+          <h3>Medellín</h3>
+          <p><svg aria-hidden="true"><use href="#i-pin"/></svg>Carrera 66B #38-32, Laureles - Estadio</p>
+          <a href="tel:+576042350080"><svg aria-hidden="true"><use href="#i-phone"/></svg>(604) 235 0080</a>
+          <a href="mailto:ventas3@rdv.com.co"><svg aria-hidden="true"><use href="#i-mail"/></svg>ventas3@rdv.com.co</a>
+        </address>
+        <div class="branch">
+          <p class="branch__tag">Atención</p>
+          <h3>Horario</h3>
+          <p><svg aria-hidden="true"><use href="#i-clock"/></svg>Lunes a viernes: 8:30 a. m. a 5:30 p. m.</p>
+          <p><svg aria-hidden="true"><use href="#i-clock"/></svg>Sábado: 9:00 a. m. a 12:00 m.</p>
+          <a href="https://wa.me/573123783525" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp (+57) 312 378 3525</a>
+        </div>
+      </div>
+    </div>
+    <ul class="foot__links">
+      <li><a href="index.html#referencias">Referencias</a></li>
+      <li><a href="index.html#aplicaciones">Aplicaciones</a></li>
+      <li><a href="{{QUOTE}}" data-quote>Contacte a un experto</a></li>
+      <li><a href="https://www.rdv.com.co" rel="noopener">www.rdv.com.co</a></li>
+      <li><a href="privacidad.html">Privacidad y cookies</a></li>
+      <li><a href="https://rdv.com.co/politica-manejo-datos-personales/" rel="noopener">Protección de datos</a></li>
+      <li><a href="privacidad.html#cookies" data-cookie-prefs>Preferencias de cookies</a></li>
+    </ul>
+    <div class="foot__legal">
+      <p>© 2026 Cauce · Representaciones Industriales R.D.V. Ltda.</p>
+    </div>
+  </div>
+</footer>
+
+<nav class="float" aria-label="Contacto rápido">
+  <a class="float__wa" href="https://wa.me/573123783525" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg><span class="float__tip">WhatsApp</span></a>
+  <a class="float__tel" href="tel:+576013607188"><svg aria-hidden="true"><use href="#i-phone"/></svg><span class="float__tip">Llamar</span></a>
+  <a class="float__mail" href="mailto:ventas@rdv.com.co"><svg aria-hidden="true"><use href="#i-mail"/></svg><span class="float__tip">Correo</span></a>
+  <a class="float__quote" href="{{QUOTE}}" data-quote><svg aria-hidden="true"><use href="#i-doc"/></svg><span class="float__tip">Contacte<span class="float__long"> a un experto</span></span></a>
+</nav>
+<button class="totop" type="button" aria-label="Volver arriba"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
+
+<script>
+(() => {
+  // "Así se ve": swap photos on hover, tap or Enter
+  const fig = document.querySelector('.rhero__photo');
+  const flip = () => fig.classList.toggle('is-alt');
+  fig.addEventListener('click', flip);
+  fig.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+  if (matchMedia('(hover: hover)').matches) {
+    fig.addEventListener('mouseenter', () => fig.classList.add('is-alt'));
+    fig.addEventListener('mouseleave', () => fig.classList.remove('is-alt'));
+  }
+
+  // Layer hover: drawing and table row light up together
+  document.querySelectorAll('[data-layers]').forEach((box) => {
+    const items = box.querySelectorAll('[data-layer]');
+    const set = (n) => { box.classList.toggle('has-hot', n != null); items.forEach((x) => x.classList.toggle('is-hot', x.dataset.layer === n)); };
+    box.addEventListener('pointerover', (e) => { const el = e.target.closest('[data-layer]'); set(el ? el.dataset.layer : null); });
+    box.addEventListener('pointerleave', () => set(null));
+  });
+})();
+
+(() => {
+  // Header turns white after 100px; back-to-top after one screen
+  const nav = document.querySelector('.nav');
+  const top = document.querySelector('.totop');
+  const onScroll = () => { nav.classList.toggle('is-scrolled', scrollY > 100); top.classList.toggle('is-visible', scrollY > innerHeight); };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  top.addEventListener('click', () => {
+    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    document.querySelector('.nav__logo').focus({ preventScroll: true });
+  });
+})();
+</script>
+</body>
+</html>
