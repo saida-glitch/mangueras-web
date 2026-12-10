@@ -1,0 +1,7 @@
+imagenes
+referencias
+*.md
+!sitio/**
+.claude
+.github
+.env

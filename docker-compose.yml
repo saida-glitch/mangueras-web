@@ -1,0 +1,27 @@
+# Producción: nginx (sitio) + cloudflared (Cloudflare Tunnel).
+# No se publica ningún puerto en el host: el tráfico entra solo por el túnel saliente.
+services:
+  web:
+    build: .
+    image: mangueras-web:latest
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    networks: [interna]
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN:?Falta TUNNEL_TOKEN en .env}
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      web:
+        condition: service_healthy
+    networks: [interna]
+
+networks:
+  interna:
