@@ -11,9 +11,9 @@ Agrega entradas nuevas **al final**, con fecha, quién escribe y la salida de lo
 | Paso 1: Docker instalado | VPS | ✅ Listo |
 | Paso 2: repo en `/opt/mangueras-web`, `.env` 600 | VPS | ✅ Listo |
 | Paso 3: imagen construida y rutas probadas | VPS | ✅ Listo |
-| Cloudflare: zona, túnel, DNS, SSL Full (strict), www → raíz | Director | ✅ Listo (falta cambiar nameservers en GoDaddy) |
+| Cloudflare: zona, túnel, DNS, SSL Full (strict), www → raíz | Director | ✅ Listo, zona activa |
 | Paso 5: stack en producción, túnel conectado, UFW sin cambios | VPS | ✅ Listo |
-| Verificación final en https://manguerasdesilicona.com | Director | ⏳ |
+| Verificación final en https://manguerasdesilicona.com | Director | ✅ En línea |
 
 ## Bitácora
 
@@ -98,3 +98,16 @@ To                         Action      From
 LISTEN 0      4096       127.0.0.1:8080       0.0.0.0:*    users:(("crowdsec",pid=219004,fd=15))
 ```
 (Ningún puerto web expuesto al exterior; `127.0.0.1:8080` corresponde únicamente a `crowdsec` en loopback).
+
+### 2026-12-10 · Director · Verificación final
+Nameservers cambiados en GoDaddy; zona **activa**; túnel **healthy** con 4 conexiones; certificado de Cloudflare emitido.
+```text
+200  https://manguerasdesilicona.com/
+200  https://manguerasdesilicona.com/fichas
+200  https://manguerasdesilicona.com/manguera-silicona-601
+404  https://manguerasdesilicona.com/no-existe
+404  https://manguerasdesilicona.com/diseno_mangueras_silicona_rdv.md
+301  https://www.manguerasdesilicona.com/fichas?x=1 → https://manguerasdesilicona.com/fichas?x=1
+server: cloudflare · HSTS · nosniff · SAMEORIGIN
+```
+**Sitio en producción: https://manguerasdesilicona.com**
