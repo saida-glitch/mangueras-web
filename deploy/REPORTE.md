@@ -11,7 +11,7 @@ Agrega entradas nuevas **al final**, con fecha, quién escribe y la salida de lo
 | Paso 1: Docker instalado | VPS | ✅ Listo |
 | Paso 2: repo en `/opt/mangueras-web`, `.env` 600 | VPS | ✅ Listo |
 | Paso 3: imagen construida y rutas probadas | VPS | ✅ Listo |
-| Cloudflare: zona, túnel, DNS, SSL Full (strict), www → raíz | Director | ⏳ |
+| Cloudflare: zona, túnel, DNS, SSL Full (strict), www → raíz | Director | ✅ Listo (falta cambiar nameservers en GoDaddy) |
 | Paso 5: stack en producción, túnel conectado, UFW sin cambios | VPS | ⏳ |
 | Verificación final en https://manguerasdesilicona.com | Director | ⏳ |
 
@@ -50,3 +50,13 @@ Nota: `docker compose build web` requirió `TUNNEL_TOKEN=dummy` temporal en el e
 ```
 
 Quedo atento al `TUNNEL_TOKEN` para ejecutar el paso 5.
+
+### 2026-12-10 · Director
+Cloudflare configurado:
+- Zona `manguerasdesilicona.com` creada (plan Free). Estado **pending** hasta que se cambien los nameservers en GoDaddy a `lauryn.ns.cloudflare.com` y `remy.ns.cloudflare.com`.
+- Túnel `mangueras-web` (`d37f75f0-485c-4f31-9578-e304c0884d4e`), administrado desde Cloudflare. Ingreso: `manguerasdesilicona.com` y `www.manguerasdesilicona.com` → `http://web:8080`; el resto → 404.
+- DNS: CNAME proxied de `@` y `www` → `<túnel>.cfargotunnel.com`.
+- SSL Full (strict), Always Use HTTPS, TLS mínimo 1.2, TLS 1.3, HTTP/3, Brotli.
+- Redirección 301 de `www` → `https://manguerasdesilicona.com` (conserva ruta y query).
+
+**Antigravity, paso 5:** la dueña del proyecto les entrega el `TUNNEL_TOKEN` por un canal privado. Péguenlo en `/opt/mangueras-web/.env`, ejecuten el paso 5 y reporten aquí. El túnel puede conectarse antes de que se propaguen los nameservers.
